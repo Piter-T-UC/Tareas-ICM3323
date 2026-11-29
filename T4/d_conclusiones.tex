@@ -8,10 +8,14 @@ Ideas a cerrar:
 \begin{itemize}[itemsep=2pt]
   \item Qu\'e se verific\'o del c\'odigo 3D y qu\'e elemento conviene para planchas delgadas (H27,
   un elemento en el espesor; el H8 se traba).
-  \item El dise\~no original est\'a sobredimensionado: 23\,\% del l\'imite de 100~MPa en la plancha y
-  35\,\% del perno.
-  \item Dise\~no final (3 placas $\to$ 12~mm; 8 distribuciones $\to$ $s = 400$, $z = 250$~mm): 228
-  pernos y 1957~kg, con 33\,\% menos acero y 21\,\% menos pernos, a 77\,\% del l\'imite.
+  \item El dise\~no original est\'a sobredimensionado: 31\,\% del l\'imite de 100~MPa en la plancha y
+  36\,\% del perno (perno M20).
+  \item El modelo del perno pesa m\'as que el programa: el perno M20 refinado (redondo, 20~mm) coincide
+  con la teor\'ia dentro de 5\,\%, mientras el parche de 50~mm (con o sin v\'ertices) da 13--23\,\% menos
+  tensi\'on y no es seguro para elegir los pernos.
+  \item Dise\~no final (3 placas $\to$ 12~mm; 8 distribuciones $\to$ la original, $s = 300$,
+  $z = 250$~mm): 288 pernos y 1957~kg, 33\,\% menos acero, a 66\,\% del l\'imite. Alternativa con
+  menos pernos: 15~mm con $s = 400$, $z = 250$~mm (228 pernos, 2448~kg, 72\,\%).
   \item Qu\'e controla el dise\~no: con 12~mm manda la tensi\'on de la plancha; la fuerza en el
   perno la fija el \'area tributaria y casi no depende del espesor.
   \item El c\'odigo propio, PyNite y Nastran llevan a la misma conclusi\'on; la incertidumbre m\'as

@@ -1,5 +1,5 @@
 %======================================================================
-% b) Optimizacion: 3 placas, 8 distribuciones y diseno final
+% b) Optimizacion: 3 placas, 8 distribuciones y diseno final (perno M20 refinado)
 %======================================================================
 \newpage
 \section*{b) Optimizaci\'on del espesor y de la distribuci\'on de pernos}
@@ -11,8 +11,10 @@ Se busca el blindaje con \textbf{menos acero} y \textbf{menos pernos} que cumpla
   \sigma_{VM,\text{pa\~no}} \le 100~\text{MPa}, \qquad T_{\max} \le 69.3~\text{kN}.
 \]
 El l\'imite de 100~MPa es m\'as estricto que el admisible del informe (235~MPa): deja un factor
-3.45 contra la fluencia ($f_y = 345$~MPa). Todos los casos usan el perno de cara, la carga
-hidrost\'atica, los extremos libres y la malla del apartado a). El estudio tiene tres pasos:
+3.45 contra la fluencia ($f_y = 345$~MPa). Todos los casos usan el \textbf{perno M20 refinado}
+(apartado a, punto 7b), que es redondo y del tama\~no real del perno y coincide con la teor\'ia
+dentro de 5\,\%. Tambi\'en se usan la carga hidrost\'atica, los extremos libres y la malla del
+apartado a). El estudio tiene tres pasos:
 \begin{enumerate}[label=\arabic*), itemsep=2pt]
   \item \textbf{3 placas} ($t = 12$, 15 y 18~mm) con la distribuci\'on de pernos original: se elige
   la placa m\'as liviana que cumple.
@@ -34,22 +36,22 @@ mide 750~mm y los pernos quedan a 125~mm de sus bordes: tres filas (125, 375 y 6
 \centering
 \renewcommand{\arraystretch}{1.2}
 \caption{Tres espesores de c\'alculo con la distribuci\'on original ($s = 300$, $z = 250$~mm,
-288 pernos).}
+288 pernos). Perno M20.}
 \label{tab:t4-placas}
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
 $t$ [mm] & Nominal [mm] & Peso [kg] & $w_{\max}$ [mm] & $\sigma_{VM,\text{pa\~no}}$ [MPa] & $T_{\max}$ [kN] & Cumple\\
 \midrule
-\textbf{12} & 14 & \textbf{1957} & 0.322 & 48.2 & 24.0 & s\'i\\
-15 & 17 & 2448 & 0.173 & 31.8 & 24.0 & s\'i\\
-18 (original) & 20 & 2940 & 0.105 & 22.7 & 24.1 & s\'i\\
+\textbf{12} & 14 & \textbf{1957} & 0.591 & 66.4 & 24.9 & s\'i\\
+15 & 17 & 2448 & 0.317 & 43.8 & 25.1 & s\'i\\
+18 (original) & 20 & 2940 & 0.191 & 31.1 & 25.2 & s\'i\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Con 288 pernos las tres placas quedan muy por debajo de 100~MPa: incluso la de 12~mm trabaja al
-48\,\%. Se elige la \textbf{placa de 12~mm}, que pesa 33\,\% menos que la original. La fuerza en el
-perno no cambia con el espesor (24~kN): la fija el \'area tributaria.
+Con 288 pernos las tres placas quedan bajo 100~MPa; la de 12~mm trabaja al 66\,\%. Se elige la
+\textbf{placa de 12~mm}, que pesa 33\,\% menos que la original. La fuerza en el perno casi no cambia
+con el espesor (25~kN): la fija el \'area tributaria.
 
 %----------------------------------------------------------------------
 \subsection*{Paso 2: ocho distribuciones con la placa de 12~mm}
@@ -65,21 +67,21 @@ pernos. En verde las que cumplen las dos condiciones con $t = 12$~mm.}
 \begin{table}[H]
 \centering
 \renewcommand{\arraystretch}{1.2}
-\caption{Ocho distribuciones con $t = 12$~mm (1957~kg). En \textcolor{ucred}{\textbf{rojo}} lo que
-no cumple.}
+\caption{Ocho distribuciones con $t = 12$~mm (1957~kg), perno M20. En \textcolor{ucred}{\textbf{rojo}}
+lo que no cumple.}
 \label{tab:t4-distribuciones}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
 $s$ / $z$ [mm] & Pernos & $w_{\max}$ [mm] & $\sigma_{VM,\text{pa\~no}}$ [MPa] & $T_{\max}$ [kN] & Cumple\\
 \midrule
-300 / 250 & 288 & 0.322 & 48.2 & 24.0 & s\'i\\
-\textbf{400 / 250} & \textbf{228} & 0.720 & \textbf{77.3} & 31.9 & \textbf{s\'i}\\
-300 / 500 & 192 & 1.500 & \textcolor{ucred}{\textbf{123.6}} & 35.9 & no\\
-500 / 250 & 192 & 1.455 & \textcolor{ucred}{\textbf{131.3}} & 39.0 & no\\
-600 / 250 & 168 & 2.265 & \textcolor{ucred}{\textbf{176.4}} & 43.9 & no\\
-400 / 500 & 152 & 1.924 & \textcolor{ucred}{\textbf{141.5}} & 47.8 & no\\
-500 / 500 & 128 & 2.624 & \textcolor{ucred}{\textbf{172.4}} & 58.2 & no\\
-600 / 500 & 112 & 3.430 & \textcolor{ucred}{\textbf{203.3}} & 65.3 & no\\
+\textbf{300 / 250} & \textbf{288} & 0.591 & \textbf{66.4} & 24.9 & \textbf{s\'i}\\
+400 / 250 & 228 & 1.181 & \textcolor{ucred}{\textbf{110.3}} & 33.1 & no\\
+300 / 500 & 192 & 2.435 & \textcolor{ucred}{\textbf{160.0}} & 36.3 & no\\
+500 / 250 & 192 & 2.175 & \textcolor{ucred}{\textbf{170.5}} & 40.3 & no\\
+600 / 250 & 168 & 3.222 & \textcolor{ucred}{\textbf{227.6}} & 45.2 & no\\
+400 / 500 & 152 & 2.977 & \textcolor{ucred}{\textbf{179.1}} & 48.6 & no\\
+500 / 500 & 128 & 3.814 & \textcolor{ucred}{\textbf{209.6}} & 59.4 & no\\
+600 / 500 & 112 & 4.739 & \textcolor{ucred}{\textbf{247.0}} & 66.7 & no\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -94,33 +96,34 @@ L\'ineas punteadas: l\'imites.}
 \end{figure}
 
 Con 12~mm el l\'imite que manda es la \textbf{tensi\'on de la plancha}: los pernos nunca pasan de
-65~kN (94\,\%), pero solo dos distribuciones dejan el pa\~no bajo 100~MPa. La mejor es
-\textbf{$s = 400$, $z = 250$~mm}: 228 pernos y 77.3~MPa. La siguiente con menos pernos (192) ya llega
-a 124~MPa.
+67~kN (96\,\%), pero solo la distribuci\'on original deja el pa\~no bajo 100~MPa. La siguiente,
+$s = 400$, $z = 250$~mm (228 pernos), se pasa por 10\,\% (110.3~MPa), y las de 192 pernos o menos
+llegan a 160--247~MPa. La mejor distribuci\'on para 12~mm es entonces la \textbf{original},
+$s = 300$, $z = 250$~mm.
 
 %----------------------------------------------------------------------
-\subsection*{Paso 3: dise\~no final (placa de 12~mm con $s = 400$, $z = 250$~mm)}
+\subsection*{Paso 3: dise\~no final (placa de 12~mm con $s = 300$, $z = 250$~mm)}
 
 \begin{figure}[H]
 \centering
-\figuraT{T4/figuras/cl_t12_p400_desarrollo.png}{1.0}{Desarrollo del dise\~no final}
-\caption{Dise\~no final: flecha m\'axima 0.72~mm (en el borde libre de la pared lateral),
-$\sigma_{VM,\text{pa\~no}} = 77.3$~MPa (77\,\% del l\'imite) y pernos entre 16.5 y 31.9~kN (promedio
-26.4~kN, 46\,\% del admisible).}
+\figuraT{T4/figuras/clm_t12_p300_desarrollo.png}{1.0}{Desarrollo del dise\~no final}
+\caption{Dise\~no final con perno M20: flecha m\'axima 0.59~mm (en el borde libre del piso),
+$\sigma_{VM,\text{pa\~no}} = 66.4$~MPa (66\,\% del l\'imite) y pernos entre 14.4 y 24.9~kN (promedio
+20.9~kN; el m\'aximo es el 36\,\% del admisible).}
 \label{fig:t4-final-desarrollo}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \begin{subfigure}[b]{0.49\linewidth}\centering
-\figuraT{T4/figuras/cl_t12_p400_3d.png}{1.0}{Deformada 3D del dise\~no final}
+\figuraT{T4/figuras/clm_t12_p300_3d.png}{1.0}{Deformada 3D del dise\~no final}
 \caption{Deformada 3D y von Mises.}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.49\linewidth}\centering
-\figuraT{T4/figuras/cl_t12_p400_seccion.png}{1.0}{Secci\'on del dise\~no final}
+\figuraT{T4/figuras/clm_t12_p300_seccion.png}{1.0}{Secci\'on del dise\~no final}
 \caption{Secci\'on por el pa\~no de mayor flecha.}
 \end{subfigure}
-\caption{Dise\~no final ($t = 12$~mm, $s = 400$, $z = 250$~mm, 228 pernos).}
+\caption{Dise\~no final ($t = 12$~mm, $s = 300$, $z = 250$~mm, 288 pernos, perno M20).}
 \label{fig:t4-final}
 \end{figure}
 
@@ -132,33 +135,62 @@ $\sigma_{VM,\text{pa\~no}} = 77.3$~MPa (77\,\% del l\'imite) y pernos entre 16.5
  & Original & \textbf{Final} & Cambio\\
 \midrule
 Espesor de c\'alculo / nominal [mm] & 18 / 20 & \textbf{12 / 14} & $-6$~mm\\
-Distribuci\'on $s$ / $z$ [mm] & 300 / 250 & \textbf{400 / 250} & --\\
-Pernos por tramo & 288 & \textbf{228} & $-60$ ($-21$\,\%)\\
+Distribuci\'on $s$ / $z$ [mm] & 300 / 250 & \textbf{300 / 250} & --\\
+Pernos por tramo & 288 & \textbf{288} & 0\\
 Peso de acero por tramo [kg] & 2940 & \textbf{1957} & $-983$ ($-33$\,\%)\\
-Flecha m\'axima [mm] & 0.105 & 0.720 & --\\
-$\sigma_{VM,\text{pa\~no}}$ [MPa] (l\'imite 100) & 22.7 & \textbf{77.3} & 23 $\to$ 77\,\%\\
-$T_{\max}$ [kN] (admisible 69.3) & 24.1 & 31.9 & 35 $\to$ 46\,\%\\
+Flecha m\'axima [mm] & 0.191 & 0.591 & --\\
+$\sigma_{VM,\text{pa\~no}}$ [MPa] (l\'imite 100) & 31.1 & \textbf{66.4} & 31 $\to$ 66\,\%\\
+$T_{\max}$ [kN] (admisible 69.3) & 25.2 & 24.9 & 36 $\to$ 36\,\%\\
 \bottomrule
 \end{tabular}
 \end{center}
+Con el perno real el ahorro est\'a en el \textbf{acero}, no en los pernos: la placa de 12~mm aguanta
+con la distribuci\'on original, pero no admite separar m\'as los pernos.
+
 \textbf{Por qu\'e la mezcla se hace en ese orden.} La tensi\'on depende de las dos variables a la vez
-(en una placa $\sigma \propto s^2/t^2$), as\'i que la mejor distribuci\'on depende de la placa. Si las
-8 distribuciones se hubieran probado con la placa original de 18~mm, la mejor habr\'ia sido
-$s = 600$, $z = 500$ (112 pernos, 94.4~MPa); pero esa distribuci\'on con la placa de 12~mm da
-203~MPa y no cumple. Por eso el paso 2 se hace con la placa que sali\'o del paso 1.
+(en una placa $\sigma \propto s^2/t^2$), as\'i que la mejor distribuci\'on depende de la placa: una
+distribuci\'on m\'as abierta que sirve con 18~mm puede no servir con 12~mm. Por eso el paso 2 se hace
+con la placa que sali\'o del paso 1.
+
+\textbf{El modelo de perno decide el dise\~no.} Con el perno de cara de 50~mm (empotrado, apartado a)
+la misma placa de 12~mm cumpl\'ia con $s = 400$, $z = 250$~mm (228 pernos, 77.3~MPa). Con el M20 ese
+dise\~no da 110.3~MPa. El parche de 50~mm sujeta el giro de la plancha m\'as que el perno real, y por
+eso no es seguro para elegir los pernos.
+\end{desarrollo}
+
+\begin{desarrollo}{3. Alternativa: menos pernos con la placa de 15~mm}
+Si los pernos cuestan m\'as que el acero, se puede cambiar espesor por pernos. Con la placa de 15~mm
+(perno M20) se probaron las distribuciones que siguen a la original:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$t$ [mm] & $s$ / $z$ [mm] & Pernos & Peso [kg] & $w_{\max}$ [mm] & $\sigma_{VM,\text{pa\~no}}$ [MPa] & $T_{\max}$ [kN] & Cumple\\
+\midrule
+12 & 300 / 250 & 288 & 1957 & 0.591 & 66.4 & 24.9 & s\'i\\
+\textbf{15} & \textbf{400 / 250} & \textbf{228} & \textbf{2448} & 0.630 & \textbf{71.9} & 33.3 & \textbf{s\'i}\\
+15 & 300 / 500 & 192 & 2448 & 1.327 & \textcolor{ucred}{\textbf{108.0}} & 36.4 & no\\
+15 & 500 / 250 & 192 & 2448 & 1.152 & \textcolor{ucred}{\textbf{110.6}} & 40.5 & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+La placa de 15~mm con $s = 400$, $z = 250$~mm cumple con \textbf{60 pernos menos} ($-21$\,\%) que el
+dise\~no final, a cambio de \textbf{491~kg m\'as} de acero (sigue siendo 492~kg menos que el
+original). Con 192 pernos ni la de 15~mm alcanza. Cu\'al de las dos conviene depende del costo de un
+perno soldado frente al de 8~kg de acero.
 \end{desarrollo}
 
 \begin{pendiente}[Por completar: discusi\'on de la optimizaci\'on]
 Ideas a comentar:
 \begin{itemize}[itemsep=2pt]
   \item Paso 1: con los pernos del dise\~no original la plancha est\'a sobredimensionada; bajar a
-  12~mm ahorra un tercio del acero sin acercarse al l\'imite.
-  \item Paso 2: la tensi\'on la controla el vano m\'as largo del pa\~no. Las dos distribuciones de
-  192 pernos dan casi lo mismo (124 y 131~MPa): da igual alargar el vano en $s$ o en $z$.
-  \item Con 12~mm manda la plancha (77\,\%), no el perno (46\,\%).
-  \item El dise\~no final usa el perno de cara. Con perno de nodo (r\'otula, m\'as conservador) el
-  mismo dise\~no da 110.6~MPa y pasar\'ia el l\'imite: discutir qu\'e modelo es el adecuado (ver el
-  an\'alisis del perno en el apartado a).
-  \item Qu\'e pesa m\'as en el costo: 983~kg de acero o 60 pernos soldados.
+  12~mm ahorra un tercio del acero y queda al 66\,\% del l\'imite.
+  \item Paso 2: la tensi\'on la controla el vano m\'as largo del pa\~no; pasar de $s = 300$ a 400
+  sube la tensi\'on 66\,\% ($\approx (400/300)^2 = 1.78$).
+  \item Con 12~mm manda la plancha (66\,\%), no el perno (36\,\%).
+  \item Por qu\'e el perno M20 y no el de cara: la teor\'ia y el tama\~no real (apartado a).
+  \item Qu\'e pesa m\'as en el costo: 983~kg de acero o pernos soldados (ver la alternativa de 15~mm).
 \end{itemize}
 \end{pendiente}

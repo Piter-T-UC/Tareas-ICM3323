@@ -18,10 +18,12 @@ est\'a ordenado en las mismas etapas: malla, interpolaci\'on, matrices, resoluci
   integrada con Gauss ($2^3$ puntos en H8, $3^3$ en H20 y H27).
   \item \textbf{Carga:} la presi\'on $p(y)$ act\'ua sobre la cara exterior de las planchas y se
   integra como fuerzas nodales equivalentes sobre las caras Q9 de los H27.
-  \item \textbf{Pernos:} son las condiciones de borde. Se usan dos modelos:
+  \item \textbf{Pernos:} son las condiciones de borde. Se usan cuatro modelos (punto 5):
   \emph{perno de nodo} ($\mathbf u = \mathbf 0$ en un nodo de la cara exterior, act\'ua como r\'otula,
-  como en el informe) y \emph{perno de cara} ($\mathbf u = \mathbf 0$ en los 9 nodos de la cara de un
-  hexaedro de $50\times50$~mm, un apoyo de \'area finita).
+  como en el informe), \emph{perno de cara} ($\mathbf u = \mathbf 0$ en los 9 nodos de la cara de un
+  hexaedro de $50\times50$~mm, un apoyo de \'area finita), \emph{cara sin v\'ertices} (5 nodos) y
+  \emph{perno M20 refinado} (13 nodos dentro de un c\'irculo de 20~mm), que es el que se usa para el
+  dise\~no.
   \item \textbf{Condiciones de borde y simetr\'ia:} se detallan en el punto 2.
 \end{itemize}
 \end{desarrollo}
@@ -64,7 +66,7 @@ Cara exterior (hacia el hormig\'on) & presi\'on $p(y)$ normal, hacia adentro & f
 las caras Q9 de los H27 (Gauss $3\times3$)\\
 Cara interior (conducto vac\'io) & libre ($\boldsymbol\sigma\mathbf n = \mathbf 0$) & natural, nada que imponer\\
 Pernos & $u_x = u_y = u_z = 0$ & nodo: 1 nodo de la cara exterior; cara: los 9 nodos de la cara exterior
-de un H27 de $50\times50$~mm\\
+de un H27 de $50\times50$~mm; M20: los 13 nodos dentro de $\varnothing$20~mm (malla refinada)\\
 Plano $x = 0$ (simetr\'ia) & $u_x = 0$ & todos los nodos con $x = 0$ (cortes del techo y del piso)\\
 Plano $z = L/2$ (simetr\'ia) & $u_z = 0$ & todos los nodos con $z = L/2$\\
 Extremo $z = 0$ (y $z = L$) & libre & natural (la opci\'on \texttt{extremos\_fijos} no se usa)\\
@@ -263,13 +265,13 @@ Ideas a comentar:
 \end{pendiente}
 
 %======================================================================
-\subsection*{El perno en detalle: perno de nodo vs perno de cara}
+\subsection*{El perno en detalle: cuatro formas de modelarlo}
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{5. C\'omo entra el perno al modelo}
 El perno real es un M20 soldado a la cara exterior de la plancha y anclado en el hormig\'on
 (figura~\ref{fig:t4-perno-esquema}a). Un s\'olido no tiene grados de libertad de giro, as\'i que la
-forma de apoyar la plancha decide qu\'e tanto la sujeta el perno:
+forma de apoyar la plancha decide qu\'e tanto la sujeta el perno. Se probaron cuatro:
 \begin{itemize}[itemsep=3pt]
   \item \textbf{Perno de nodo} (figura~\ref{fig:t4-perno-esquema}b). Las l\'ineas de la malla pasan
   por el perno y se fija \emph{un} nodo de la cara exterior, $u_x = u_y = u_z = 0$. La plancha puede
@@ -280,8 +282,16 @@ forma de apoyar la plancha decide qu\'e tanto la sujeta el perno:
   exterior de ese H27: 4 v\'ertices, 4 nodos de arista y el central. El parche completo queda
   inm\'ovil, as\'i que impide la traslaci\'on \emph{y el giro}: es un \textbf{empotramiento} de
   \'area finita, parecido a la soldadura del perno con su cord\'on.
+  \item \textbf{Cara sin v\'ertices} (figura~\ref{fig:t4-perno-esquema}d). El mismo hexaedro de
+  50~mm, pero se fijan solo los nodos dentro del c\'irculo de 50~mm de di\'ametro: el central y los 4
+  de arista (\textbf{5 nodos}). Los v\'ertices quedan a 35~mm del centro, fuera de un perno redondo.
+  \item \textbf{Perno M20 refinado} (figura~\ref{fig:t4-perno-esquema}e). Se refina la malla en el
+  perno con l\'ineas a $0$ y $\pm10$~mm ($2\times2$ hexaedros H27 de 10~mm, nodos cada 5~mm) y se fijan
+  los \textbf{13 nodos} dentro del c\'irculo de 20~mm, el di\'ametro del v\'astago. Es el modelo m\'as
+  cercano al perno real: redondo y de su tama\~no. Cuesta $\sim$1.8 veces los GDL, porque las
+  l\'ineas del refinamiento cruzan toda la malla.
 \end{itemize}
-En los dos modelos el perno restringe las tres componentes, as\'i que toma una tracci\'on
+En todos los modelos el perno restringe las tres componentes, as\'i que toma una tracci\'on
 $T = \sum_i \mathbf R_i\cdot\mathbf n$ (normal a la plancha) y un corte $V$ en el plano. La
 \textbf{tracci\'on} es la que se compara con el admisible de 69.3~kN.
 \end{desarrollo}
@@ -337,9 +347,38 @@ $T = \sum_i \mathbf R_i\cdot\mathbf n$ (normal a la plancha) y un corte $V$ en e
   \node[font=\scriptsize, anchor=south] at (0,77) {9 nodos fijos};
 \end{tikzpicture}
 \caption{Perno de cara (empotramiento).}
+\end{subfigure}\\[8pt]
+\begin{subfigure}[b]{0.36\linewidth}\centering
+\begin{tikzpicture}[x=0.026cm, y=0.026cm]
+  \fill[acero!15] (-75,-75) rectangle (75,75);
+  \fill[ucred!20] (0,0) circle (25);
+  \foreach \c in {-25,25}{ \draw[gray!70] (\c,-75) -- (\c,75) (-75,\c) -- (75,\c); }
+  \draw[ucred, thick] (0,0) circle (25);
+  \foreach \i in {-75,-50,...,75}{ \foreach \j in {-75,-50,...,75}{ \fill[black!60] (\i,\j) circle (1pt); } }
+  \foreach \p in {(0,0),(25,0),(-25,0),(0,25),(0,-25)}{ \fill[ucred] \p circle (2.6pt); }
+  \draw[cota] (-25,-88) -- (25,-88) node[midway, below, font=\scriptsize] {$\varnothing$50};
+  \node[font=\scriptsize, anchor=south] at (0,77) {5 nodos fijos};
+\end{tikzpicture}
+\caption{Cara sin v\'ertices.}
+\end{subfigure}\hspace{0.06\linewidth}
+\begin{subfigure}[b]{0.36\linewidth}\centering
+\begin{tikzpicture}[x=0.064cm, y=0.064cm]
+  \fill[acero!15] (-40,-40) rectangle (40,40);
+  \fill[ucred!20] (0,0) circle (10);
+  \foreach \c in {-10,0,10}{ \draw[gray!70] (\c,-40) -- (\c,40) (-40,\c) -- (40,\c); }
+  \draw[ucred, thick] (0,0) circle (10);
+  \foreach \i in {-33.5,-10,-5,0,5,10,33.5}{ \foreach \j in {-33.5,-10,-5,0,5,10,33.5}{
+    \fill[black!60] (\i,\j) circle (1pt); } }
+  \foreach \p in {(0,0),(5,0),(-5,0),(0,5),(0,-5),(5,5),(-5,5),(5,-5),(-5,-5),(10,0),(-10,0),(0,10),(0,-10)}{
+    \fill[ucred] \p circle (1.9pt); }
+  \draw[cota] (-10,-47) -- (10,-47) node[midway, below, font=\scriptsize] {$\varnothing$20};
+  \node[font=\scriptsize, anchor=south] at (0,41) {13 nodos fijos};
+\end{tikzpicture}
+\caption{Perno M20 refinado (zoom).}
 \end{subfigure}
-\caption{El perno en el modelo. En (b) y (c), la cara exterior vista desde el hormig\'on, con las
-l\'ineas de la malla H27 ($h = 50$~mm) y sus nodos (v\'ertices y nodos intermedios cada 25~mm); en
+\caption{El perno en el modelo. En (b)--(e), la cara exterior vista desde el hormig\'on, con las
+l\'ineas de la malla H27 ($h = 50$~mm) y sus nodos (v\'ertices y nodos intermedios cada 25~mm; en
+(e) la malla refinada en el perno, nodos cada 5~mm, con ventana de $80\times80$~mm); en
 \textcolor{ucred}{rojo} los nodos con $\mathbf u = \mathbf 0$.}
 \label{fig:t4-perno-esquema}
 \end{figure}
@@ -445,11 +484,53 @@ mete 0.47~mm en el hormig\'on (en el 14\,\% de los nodos de la cara exterior), a
 real impedir\'ia. Con perno de cara eso no pasa (0.001~mm).
 \end{desarrollo}
 
+%----------------------------------------------------------------------
+\begin{desarrollo}{7b. Perno redondo: cara sin v\'ertices y M20 refinado}
+Los dos modelos redondos se resolvieron en los tres casos clave (extremos libres):
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Caso & Perno (nodos fijos) & GDL & $w_{\max}$ [mm] & $\sigma_{VM,\text{pa\~no}}$ [MPa] & $T_{\max}$ [kN] & $V_{\max}$ [kN]\\
+\midrule
+Original & nodo (1) & 86\,mil & 0.226 & 32.3 & 25.7 & 7.9\\
+$t = 18$, paso 300 & \textbf{M20 (13)} & 156\,mil & 0.191 & 31.1 & 25.2 & 9.1\\
+ & cara sin v\'ert.\ (5) & 80\,mil & 0.127 & 25.0 & 24.3 & 8.4\\
+ & cara (9) & 80\,mil & 0.105 & 22.7 & 24.1 & 8.1\\
+\addlinespace[3pt]
+Base & nodo (1) & 88\,mil & 1.445 & 110.2 & 61.1 & 53.3\\
+$t = 18$, paso 500 & \textbf{M20 (13)} & 129\,mil & 1.220 & 99.1 & 60.0 & 54.9\\
+ & cara sin v\'ert.\ (5) & 81\,mil & 0.913 & 83.6 & 58.5 & 25.1\\
+ & cara (9) & 81\,mil & 0.822 & 79.1 & 58.3 & 18.5\\
+\addlinespace[3pt]
+Final & nodo (1) & 85\,mil & 1.375 & 110.6 & 34.0 & 16.0\\
+$t = 12$, paso 400 & \textbf{M20 (13)} & 146\,mil & 1.181 & \textbf{110.3} & 33.1 & 12.2\\
+ & cara sin v\'ert.\ (5) & 79\,mil & 0.844 & 86.6 & 32.2 & 10.0\\
+ & cara (9) & 79\,mil & 0.720 & 77.3 & 31.9 & 9.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Cara sin v\'ertices:} sube la tensi\'on del pa\~no solo 5--12\,\% sobre la cara
+  completa. Los 5 nodos todav\'ia sujetan el giro en un parche de 50~mm.
+  \item \textbf{M20 refinado:} queda muy cerca del perno de nodo: la tensi\'on del pa\~no difiere menos
+  de 4\,\% y la flecha es 15\,\% menor. Con un perno del tama\~no real la plancha casi gira libre sobre
+  el perno, como en la r\'otula del informe, y el empotramiento del perno de cara resulta optimista.
+  \item La tracci\'on cambia menos de 5\,\% entre los cuatro: la fija el \'area tributaria.
+  \item \textbf{Consecuencia para el dise\~no:} la placa de 12~mm con $s = 400$, $z = 250$~mm, que
+  cumpl\'ia con perno de cara (77.3~MPa), da 110.3~MPa con el M20 y \textbf{no cumple} el l\'imite de
+  100~MPa. Por eso la optimizaci\'on (apartado b) se hace con el perno M20.
+\end{itemize}
+\end{desarrollo}
+
 \begin{pendiente}[Por completar: discusi\'on del modelo de perno]
 Ideas a comentar:
 \begin{itemize}[itemsep=2pt]
-  \item Cu\'al de los dos se parece m\'as al perno real: un M20 soldado con un cord\'on alrededor no
-  es una r\'otula ideal ni un empotramiento perfecto de 50~mm; los dos acotan la respuesta real.
+  \item Cu\'al de los cuatro se parece m\'as al perno real: el M20 tiene la forma y el tama\~no del
+  v\'astago, pero no el cord\'on de soldadura ni la elasticidad del perno (en Nastran el perno es
+  un s\'olido que se estira). La r\'otula y el parche de 50~mm acotan la respuesta.
   \item Por qu\'e la tensi\'on junto al perno de nodo no es un valor de dise\~no (singularidad de una
   fuerza puntual) y por qu\'e se excluyen 100~mm (2 elementos) en los dos modelos.
   \item El nodo central del perno de cara empuja: es c\'omo un H27 reparte un apoyo con momento.
@@ -459,3 +540,92 @@ Ideas a comentar:
   contacto) y la consecuencia para el dise\~no: el nodo es conservador para la plancha, no para el perno.
 \end{itemize}
 \end{pendiente}
+
+%======================================================================
+\subsection*{Confirmaci\'on: el MEF del t\'unel contra la teor\'ia}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{8. Pa\~no interior y perno contra soluciones conocidas}
+Lejos de las esquinas y de los bordes libres, un pa\~no de la pared lateral se comporta como una
+\textbf{placa infinita apoyada en una grilla de pernos} de paso $s \times z$ con presi\'on uniforme
+$q$. Esa placa tiene soluci\'on exacta de Kirchhoff en serie de Fourier: la reacci\'on de los pernos es
+un peine de cargas puntuales $-q\,s\,z$, y con el perno en el origen
+\[
+  w(x,y) = \frac{q}{16\pi^4 D}\sum_{(j,k)\neq(0,0)}
+  \frac{1 - \cos\dfrac{2\pi j x}{s}\cos\dfrac{2\pi k y}{z}}{\Bigl(\dfrac{j^2}{s^2} + \dfrac{k^2}{z^2}\Bigr)^2},
+  \qquad D = \frac{E t^3}{12(1 - \nu^2)},
+\]
+de donde salen los momentos y $\sigma = 6M/t^2$ en el centro del pa\~no. Con $s = z$ la serie da
+$w = 0.00580\,q s^4/D$, el valor de Timoshenko (0.00581). La fuerza en el perno sale del
+\textbf{\'area tributaria}, $T = q\,s\,z$.
+
+Del MEF se toma el pa\~no de la pared lateral m\'as cercano a media altura y a $z = 500$~mm, con la
+presi\'on local $q = 0.301$~MPa. La flecha se mide respecto de sus 4 pernos y la tensi\'on de
+flexi\'on es $(\sigma_{\text{int}} - \sigma_{\text{ext}})/2$, que quita la parte de membrana. La
+teor\'ia supone apoyos \emph{puntuales}, as\'i que su equivalente directo es el \textbf{perno de nodo},
+y casi igual el \textbf{M20} (un disco de 20~mm).
+\end{desarrollo}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{Centro de un pa\~no interior y perno: teor\'ia contra MEF 3D del t\'unel. Entre par\'entesis,
+la diferencia con la teor\'ia.}
+\label{tab:t4-teoria}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Caso & & $w$ [mm] & $\sigma_s$ [MPa] & $\sigma_z$ [MPa] & $\sigma_{VM}$ [MPa] & $T$ [kN]\\
+\midrule
+Original & Teor\'ia & 0.087 & 17.5 & 12.2 & 15.5 & 21.8\\
+$t = 18$, $s = 290$, $z = 250$ & MEF, nodo & 0.095 ($+10$\,\%) & 17.5 ($0$\,\%) & 12.5 ($+3$\,\%) & 15.6 ($+1$\,\%) & 21.3 ($-2$\,\%)\\
+ & MEF, M20 & 0.084 ($-3$\,\%) & 17.4 ($-1$\,\%) & 12.0 ($-2$\,\%) & 15.4 ($-1$\,\%) & 21.5 ($-1$\,\%)\\
+ & MEF, cara sin v\'ert. & 0.060 & 15.1 & 11.0 & 13.5 & 21.7\\
+ & MEF, cara & 0.050 & 14.2 & 10.2 & 12.7 & 21.7 ($-0.3$\,\%)\\
+\addlinespace[3pt]
+\textbf{Dise\~no final} & Teor\'ia & 0.293 & 39.4 & 27.5 & 35.0 & 21.8\\
+$t = 12$, $s = 290$, $z = 250$ & MEF, nodo & 0.287 ($-2$\,\%) & 37.9 ($-4$\,\%) & 27.3 ($-1$\,\%) & 33.9 ($-3$\,\%) & 21.3 ($-2$\,\%)\\
+ & MEF, M20 & 0.263 ($-10$\,\%) & 37.7 ($-4$\,\%) & 26.1 ($-5$\,\%) & 33.4 ($-5$\,\%) & 21.5 ($-1$\,\%)\\
+ & MEF, cara sin v\'ert. & 0.184 & 32.9 & 23.1 & 29.2 & 21.7\\
+ & MEF, cara & 0.152 & 30.8 & 21.2 & 27.3 & 21.8 ($-0.2$\,\%)\\
+\addlinespace[3pt]
+$t = 12$, paso 400 & Teor\'ia & 0.736 & 78.8 & 31.0 & 68.7 & 29.8\\
+$t = 12$, $s = 395$, $z = 250$ & MEF, nodo & 0.714 ($-3$\,\%) & 77.4 ($-2$\,\%) & 31.8 ($+3$\,\%) & 67.4 ($-2$\,\%) & 29.1 ($-2$\,\%)\\
+ & MEF, M20 & 0.681 ($-7$\,\%) & 76.9 ($-2$\,\%) & 30.8 ($-1$\,\%) & 67.0 ($-2$\,\%) & 29.3 ($-2$\,\%)\\
+ & MEF, cara sin v\'ert. & 0.532 & 68.7 & 27.6 & 59.8 & 29.6\\
+ & MEF, cara & 0.472 & 66.0 & 26.1 & 57.6 & 29.6 ($-0.4$\,\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/validacion_teoria.png}{1.0}{MEF del t\'unel vs teor\'ia}
+\caption{MEF 3D del t\'unel contra la teor\'ia en los tres casos de la tabla~\ref{tab:t4-teoria}.
+L\'inea punteada: igualdad; banda gris: $\pm10$\,\%.}
+\label{fig:t4-teoria}
+\end{figure}
+
+\begin{desarrollo}{9. Qu\'e confirma la comparaci\'on}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Tensiones:} con el perno de nodo, el modelo equivalente a la teor\'ia, el MEF y Kirchhoff
+  coinciden dentro de \textbf{4\,\%} en las dos direcciones y en von Mises, en los tres casos. En el
+  dise\~no final la diferencia es 3\,\% (33.9 contra 35.0~MPa; con el M20, 33.4).
+  \item \textbf{Flecha:} coincide dentro de 3\,\% con la placa de 12~mm. Con 18~mm el MEF da 10\,\%
+  m\'as, que es lo esperable: con $s/t = 16$ la deformaci\'on por corte, que Kirchhoff desprecia,
+  ya se nota, y el s\'olido s\'i la incluye.
+  \item \textbf{Fuerza en el perno:} el \'area tributaria y el MEF difieren en menos de 2.5\,\% con
+  los cuatro modelos de perno: la fuerza la fija el equilibrio.
+  \item \textbf{Perno M20:} un apoyo redondo de 20~mm ya es casi puntual frente a vanos de
+  250--400~mm, y la teor\'ia lo confirma: tensiones dentro de \textbf{5\,\%} y flecha 3--10\,\% bajo
+  la teor\'ia (el disco de 20~mm sujeta un poco el giro).
+  \item \textbf{Perno de cara y cara sin v\'ertices:} dan 13--23\,\% menos tensi\'on y 30--48\,\% menos
+  flecha que la teor\'ia. No es un error: el parche empotrado de 50~mm acorta el vano libre y no deja
+  girar la plancha sobre el perno (secciones 5 y 6), algo que la teor\'ia de apoyos puntuales no
+  tiene. Quitar los 4 v\'ertices lo afloja solo un poco: el parche sigue midiendo 50~mm, dos veces y
+  media el perno real.
+\end{itemize}
+Junto con la verificaci\'on de los elementos (punto 3), esto confirma que el c\'odigo resuelve bien
+el t\'unel completo y no solo los casos de prueba.
+\end{desarrollo}
