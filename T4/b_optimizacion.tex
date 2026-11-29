@@ -112,28 +112,102 @@ Ideas a comentar:
 \end{pendiente}
 
 %----------------------------------------------------------------------
-\subsection*{Caso l\'imite: $t = 12$~mm, paso 600~mm, perno de nodo}
+\subsection*{Ejemplos del barrido}
+
+Se grafican tres situaciones del barrido; entre ellas cambia una sola variable
+(tabla~\ref{tab:t4-ejemplos}). El efecto del modelo de perno se estudia aparte, en detalle, en el
+apartado a) (figuras~\ref{fig:t4-perno-mapas}--\ref{fig:t4-perno-reacciones}).
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Casos graficados (tramo completo, carga hidrost\'atica, extremos libres). Util. =
+$\sigma_{VM,\text{pa\~no}}/235$~MPa (plancha) y $T_{\max}/69.3$~kN (perno).}
+\label{tab:t4-ejemplos}
+\begin{tabular}{@{}clccccccc@{}}
+\toprule
+Ej. & Qu\'e muestra & $t$ & $p$ & Perno & $w_{\max}$ & $\sigma_{VM,\text{pa\~no}}$ & $T_{\max}$ & Util. pl./pe.\\
+ & & [mm] & [mm] & & [mm] & [MPa] & [kN] & [\%]\\
+\midrule
+1 & Dise\~no original & 18 & 300 & cara & 0.105 & 22.7 & 24.1 & 10 / 35\\
+\addlinespace[2pt]
+2 & Espesor delgado & 12 & 500 & cara & 2.624 & 172.4 & 58.2 & 73 / 84\\
+  & Caso base & 18 & 500 & cara & 0.822 & 79.1 & 58.3 & 34 / 84\\
+  & Espesor grueso & 30 & 500 & cara & 0.197 & 30.3 & 58.6 & 13 / 85\\
+\addlinespace[2pt]
+3 & Paso m\'aximo, perno de cara & 12 & 600 & cara & 3.430 & 203.3 & 65.3 & 87 / 94\\
+  & Paso m\'aximo, perno de nodo & 12 & 600 & nodo & 5.522 & 299.8 & 68.5 & \textcolor{ucred}{\textbf{128}} / 99\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%......................................................................
+\subsubsection*{Ejemplo 1: dise\~no original ($t = 18$~mm, paso 300~mm, perno de cara)}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/cl_t18_p300_desarrollo.png}{1.0}{Desarrollo del dise\~no original}
+\caption{Dise\~no original, 288 pernos: flecha m\'axima 0.105~mm, en el borde libre del piso
+($z = 0$ y $z = L$); von Mises del pa\~no 22.7~MPa (10\,\%); tracci\'on en los pernos entre 14.6 y
+24.1~kN (promedio 20.9~kN, 35\,\% del admisible).}
+\label{fig:t4-ej-original}
+\end{figure}
+
+%......................................................................
+\subsubsection*{Ejemplo 2: efecto del espesor (paso 500~mm, perno de cara)}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{\linewidth}\centering
+\figuraT{T4/figuras/cl_t12_p500_seccion.png}{0.85}{Secci\'on t = 12 mm, paso 500 mm}
+\caption{$t = 12$~mm: flecha 2.624~mm, $\sigma_{VM,\text{pa\~no}} = 172.4$~MPa, $T_{\max} = 58.2$~kN.}
+\end{subfigure}\\[6pt]
+\begin{subfigure}[b]{\linewidth}\centering
+\figuraT{T4/figuras/cl_t30_p500_seccion.png}{0.85}{Secci\'on t = 30 mm, paso 500 mm}
+\caption{$t = 30$~mm: flecha 0.197~mm, $\sigma_{VM,\text{pa\~no}} = 30.3$~MPa, $T_{\max} = 58.6$~kN.}
+\end{subfigure}
+\caption{Secci\'on por el pa\~no de mayor flecha con la misma grilla de pernos y dos espesores (el
+de 18~mm es la figura~\ref{fig:t4-base-seccion}). La flecha baja 13 veces y la tensi\'on 5.7 veces,
+pero la fuerza en el perno no cambia.}
+\label{fig:t4-ej-espesor}
+\end{figure}
+
+%......................................................................
+\subsubsection*{Ejemplo 3: paso m\'aximo con plancha delgada ($t = 12$~mm, paso 600~mm)}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/cl_t12_p600_desarrollo.png}{1.0}{Desarrollo t = 12 mm, paso 600 mm, perno de cara}
+\caption{Perno de cara, 112 pernos: flecha 3.43~mm, $\sigma_{VM,\text{pa\~no}} = 203.3$~MPa
+(87\,\%), pernos entre 30.8 y 65.3~kN (promedio 53.1~kN, m\'aximo 94\,\%). Cumple.}
+\label{fig:t4-ej-p600}
+\end{figure}
 
 \begin{figure}[H]
 \centering
 \figuraT{T4/figuras/clp_t12_p600_desarrollo.png}{1.0}{Desarrollo del caso que no cumple}
-\caption{$t = 12$~mm, paso 600~mm, perno de nodo: flecha m\'axima 5.52~mm y von Mises del pa\~no
-300~MPa (128\,\% del admisible); perno m\'as cargado 68.5~kN (99\,\%).}
+\caption{La misma geometr\'ia con perno de nodo: flecha 5.52~mm y $\sigma_{VM,\text{pa\~no}} =
+300$~MPa (128\,\% del admisible); perno m\'as cargado 68.5~kN (99\,\%). No cumple.}
 \label{fig:t4-limite}
 \end{figure}
 
-\begin{figure}[H]
-\centering
-\begin{subfigure}[b]{0.49\linewidth}\centering
-\figuraT{T4/figuras/clp_t12_p600_3d.png}{1.0}{Deformada 3D del caso l\'imite}
-\caption{Deformada 3D y von Mises.}
-\end{subfigure}\hfill
-\begin{subfigure}[b]{0.49\linewidth}\centering
-\figuraT{T4/figuras/clp_t12_p600_seccion.png}{1.0}{Secci\'on del caso l\'imite}
-\caption{Secci\'on por el pa\~no de mayor flecha.}
-\end{subfigure}
-\caption{Caso que no cumple: $t = 12$~mm, paso 600~mm, perno de nodo.}
-\end{figure}
+\begin{pendiente}[Por completar: discusi\'on de los ejemplos]
+Ideas a comentar:
+\begin{itemize}[itemsep=2pt]
+  \item Ej.~1: con pernos tan juntos la flecha m\'axima ya no est\'a entre pernos sino en el
+  \emph{borde libre} (voladizo de $e = 125$~mm); la plancha casi no trabaja.
+  \item Ej.~2: $T_{\max}$ es el mismo con 12, 18 y 30~mm (58.2--58.6~kN): lo fija el \'area
+  tributaria. Comparar las razones de flecha (13.3) y tensi\'on (5.7) entre 12 y 30~mm con
+  $(30/12)^3 = 15.6$ y $(30/12)^2 = 6.25$ de la placa delgada.
+  \item Ej.~3: misma geometr\'ia, cumple o no seg\'un el modelo de perno; cu\'al usar para dise\~nar
+  (ver el an\'alisis del perno en el apartado a).
+  \item Carga constante del informe (casos \texttt{\_const}): con $t = 18$~mm y paso 500~mm la
+  fuerza total sube 7.5\,\% pero la tensi\'on del pa\~no y el perno suben solo 1.9\,\%, porque el
+  pa\~no m\'as cargado ya est\'a abajo.
+\end{itemize}
+\end{pendiente}
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{2. Dise\~no elegido}
