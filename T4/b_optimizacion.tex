@@ -1,0 +1,163 @@
+%======================================================================
+% b) Optimizacion: barrido de espesor y paso de pernos
+%======================================================================
+\newpage
+\section*{b) Optimizaci\'on del espesor y de la distribuci\'on de pernos}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{1. Planteamiento del barrido}
+En vez de una optimizaci\'on formal se hace un \textbf{barrido} de las dos variables de dise\~no,
+porque cada combinaci\'on es un an\'alisis 3D completo ($\sim$80 mil GDL en el cuarto de modelo):
+\begin{itemize}[itemsep=3pt]
+  \item Espesor de c\'alculo $t \in \{12, 15, 18, 20, 25, 30\}$~mm.
+  \item Paso de la grilla de pernos $p \in \{300, 400, 500, 600\}$~mm (el mismo en $s$ y en $z$,
+  con $e = 125$~mm al borde de cada plancha de 750~mm), lo que da 288, 228, 128 y 112 pernos por tramo.
+  \item Los dos modelos de perno (cara de 50~mm y nodo), extremos libres, carga hidrost\'atica:
+  $6 \times 4 \times 2 = 48$ an\'alisis, m\'as 6 con la presi\'on constante del informe
+  (\texttt{variaciones.py}, en paralelo).
+\end{itemize}
+Cada caso se revisa con
+\[
+  \frac{\sigma_{VM,\text{pa\~no}}}{235~\text{MPa}} \le 1, \qquad
+  \frac{T_{\max}}{69.3~\text{kN}} \le 1, \qquad
+  w_{\max} \le \frac{p}{500},
+\]
+y el objetivo es el menor peso de acero y el menor n\'umero de pernos que cumplan.
+\end{desarrollo}
+
+%----------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Resultados del barrido (tramo completo de 1500~mm, carga hidrost\'atica, extremos libres).
+Utilizaci\'on de plancha $= \sigma_{VM,\text{pa\~no}}/235$~MPa y de perno $= T_{\max}/69.3$~kN; en
+\textcolor{ucred}{\textbf{rojo}} lo que no cumple. En negrita, el dise\~no original
+($t = 18$~mm, $p = 300$~mm).}
+\label{tab:t4-barrido}
+\begin{tabular}{@{}cccc|ccccc|ccccc@{}}
+\toprule
+ & & & & \multicolumn{5}{c|}{Perno de cara (50~mm)} & \multicolumn{5}{c}{Perno de nodo (r\'otula)}\\
+$t$ & $p$ & pernos & peso & $w_{\max}$ & $\sigma_{VM}$ & $T_{\max}$ & util.\,pl. & util.\,pe.
+ & $w_{\max}$ & $\sigma_{VM}$ & $T_{\max}$ & util.\,pl. & util.\,pe.\\
+{[mm]} & {[mm]} & & {[kg]} & {[mm]} & {[MPa]} & {[kN]} & {[\%]} & {[\%]}
+ & {[mm]} & {[MPa]} & {[kN]} & {[\%]} & {[\%]}\\
+\midrule
+{12} & 300 & 288 & 1957 & 0.322 & 48.2 & 24.0 & 20 & 35 & 0.717 & 70.9 & 25.7 & 30 & 37 \\
+{12} & 400 & 228 & 1957 & 0.720 & 77.3 & 31.9 & 33 & 46 & 1.375 & 110.6 & 34.0 & 47 & 49 \\
+{12} & 500 & 128 & 1957 & 2.624 & 172.4 & 58.2 & 73 & 84 & 4.699 & 247.1 & 61.0 & \textcolor{ucred}{\textbf{105}} & 88 \\
+{12} & 600 & 112 & 1957 & 3.430 & 203.3 & 65.3 & 87 & 94 & 5.522 & 299.8 & 68.5 & \textcolor{ucred}{\textbf{128}} & 99 \\
+\addlinespace[2pt]
+{15} & 300 & 288 & 2448 & 0.173 & 31.8 & 24.0 & 14 & 35 & 0.378 & 46.0 & 25.7 & 20 & 37 \\
+{15} & 400 & 228 & 2448 & 0.384 & 50.5 & 32.0 & 22 & 46 & 0.724 & 72.2 & 34.0 & 31 & 49 \\
+{15} & 500 & 128 & 2448 & 1.383 & 112.1 & 58.2 & 48 & 84 & 2.451 & 158.4 & 61.1 & 67 & 88 \\
+{15} & 600 & 112 & 2448 & 1.803 & 133.3 & 65.4 & 57 & 94 & 2.876 & 194.7 & 68.6 & 83 & 99 \\
+\addlinespace[2pt]
+\textbf{18} & 300 & 288 & 2940 & 0.105 & 22.7 & 24.1 & 10 & 35 & 0.226 & 32.3 & 25.7 & 14 & 37 \\
+{18} & 400 & 228 & 2940 & 0.231 & 36.0 & 32.0 & 15 & 46 & 0.431 & 50.9 & 34.1 & 22 & 49 \\
+{18} & 500 & 128 & 2940 & 0.822 & 79.1 & 58.3 & 34 & 84 & 1.445 & 110.2 & 61.1 & 47 & 88 \\
+{18} & 600 & 112 & 2940 & 1.070 & 94.4 & 65.5 & 40 & 94 & 1.692 & 136.8 & 68.7 & 58 & 99 \\
+\addlinespace[2pt]
+{20} & 300 & 288 & 3269 & 0.079 & 18.7 & 24.1 & 8 & 35 & 0.169 & 26.2 & 25.7 & 11 & 37 \\
+{20} & 400 & 228 & 3269 & 0.173 & 29.6 & 32.1 & 13 & 46 & 0.321 & 41.5 & 34.1 & 18 & 49 \\
+{20} & 500 & 128 & 3269 & 0.610 & 64.7 & 58.4 & 28 & 84 & 1.067 & 89.3 & 61.2 & 38 & 88 \\
+{20} & 600 & 112 & 3269 & 0.792 & 77.3 & 65.5 & 33 & 95 & 1.248 & 111.5 & 68.8 & 47 & 99 \\
+\addlinespace[2pt]
+{25} & 300 & 288 & 4092 & 0.043 & 12.3 & 24.2 & 5 & 35 & 0.093 & 16.9 & 25.7 & 7 & 37 \\
+{25} & 400 & 228 & 4092 & 0.094 & 19.6 & 32.2 & 8 & 46 & 0.175 & 26.9 & 34.1 & 11 & 49 \\
+{25} & 500 & 128 & 4092 & 0.326 & 42.5 & 58.5 & 18 & 84 & 0.565 & 57.3 & 61.3 & 24 & 88 \\
+{25} & 600 & 112 & 4092 & 0.422 & 50.9 & 65.7 & 22 & 95 & 0.659 & 72.1 & 68.9 & 31 & 99 \\
+\addlinespace[2pt]
+{30} & 300 & 288 & 4917 & 0.027 & 8.8 & 24.3 & 4 & 35 & 0.059 & 11.8 & 25.7 & 5 & 37 \\
+{30} & 400 & 228 & 4917 & 0.057 & 13.9 & 32.4 & 6 & 47 & 0.108 & 18.8 & 34.2 & 8 & 49 \\
+{30} & 500 & 128 & 4917 & 0.197 & 30.3 & 58.6 & 13 & 85 & 0.340 & 39.9 & 61.4 & 17 & 89 \\
+{30} & 600 & 112 & 4917 & 0.254 & 36.3 & 65.9 & 15 & 95 & 0.397 & 50.3 & 69.0 & 21 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/variaciones_espesor_paso_libre.png}{1.0}{Flecha, von Mises del pa\~no y fuerza en pernos vs espesor}
+\caption{Efecto del espesor y del paso de pernos (perno de cara, extremos libres): flecha m\'axima,
+von Mises del pa\~no y tracci\'on m\'axima en un perno. L\'ineas rojas: admisibles.}
+\label{fig:t4-barrido}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/variaciones_utilizacion_libre.png}{0.9}{Mapas de utilizaci\'on espesor x paso}
+\caption{Utilizaci\'on de la plancha ($\sigma_{VM}/235$~MPa) y del perno ($T/69.3$~kN) en el plano
+espesor--paso (perno de cara).}
+\label{fig:t4-utilizacion}
+\end{figure}
+
+\begin{pendiente}[Por completar: an\'alisis del barrido]
+Ideas a comentar:
+\begin{itemize}[itemsep=2pt]
+  \item La fuerza en el perno casi no depende de $t$ (24, 32, 58 y 65~kN para cada paso): la fija el
+  equilibrio (\'area tributaria), no la rigidez. El perno limita el paso: con 600~mm llega a
+  94--95\,\% (cara) y 99\,\% (nodo).
+  \item La tensi\'on y la flecha s\'i dependen de $t$ ($\sigma \propto p^2/t^2$, $w \propto p^4/t^3$
+  en una placa): comparar las pendientes de la figura~\ref{fig:t4-barrido} con esas leyes.
+  \item El salto entre $p = 400$ y $500$~mm (de 228 a 128 pernos): la fila central de pernos de cada
+  plancha desaparece. Ver la grilla en el desarrollo.
+  \item El dise\~no original ($t = 18$, $p = 300$) usa el 10--14\,\% de la plancha y el 35\,\% del
+  perno: est\'a sobredimensionado.
+  \item El modelo de perno cambia la conclusi\'on: con perno de nodo $t = 12$~mm no cumple con
+  $p \ge 500$~mm; con perno de cara s\'i.
+  \item Revisar la flecha contra $p/500$ (1.0~mm con $p = 500$, 1.2~mm con $p = 600$).
+\end{itemize}
+\end{pendiente}
+
+%----------------------------------------------------------------------
+\subsection*{Caso l\'imite: $t = 12$~mm, paso 600~mm, perno de nodo}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/clp_t12_p600_desarrollo.png}{1.0}{Desarrollo del caso que no cumple}
+\caption{$t = 12$~mm, paso 600~mm, perno de nodo: flecha m\'axima 5.52~mm y von Mises del pa\~no
+300~MPa (128\,\% del admisible); perno m\'as cargado 68.5~kN (99\,\%).}
+\label{fig:t4-limite}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\linewidth}\centering
+\figuraT{T4/figuras/clp_t12_p600_3d.png}{1.0}{Deformada 3D del caso l\'imite}
+\caption{Deformada 3D y von Mises.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\linewidth}\centering
+\figuraT{T4/figuras/clp_t12_p600_seccion.png}{1.0}{Secci\'on del caso l\'imite}
+\caption{Secci\'on por el pa\~no de mayor flecha.}
+\end{subfigure}
+\caption{Caso que no cumple: $t = 12$~mm, paso 600~mm, perno de nodo.}
+\end{figure}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{2. Dise\~no elegido}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Original & \textbf{Elegido} & Ahorro\\
+\midrule
+Espesor de c\'alculo $t$ [mm] & 18 & \pend & \pend\\
+Paso de pernos $p$ [mm] & 300 & \pend & --\\
+Pernos por tramo & 288 & \pend & \pend\\
+Peso de acero por tramo [kg] & 2940 & \pend & \pend\\
+$\sigma_{VM,\text{pa\~no}}$ cara / nodo [MPa] & 22.7 / 32.3 & \pend & --\\
+$T_{\max}$ cara / nodo [kN] & 24.1 / 25.7 & \pend & --\\
+Flecha m\'axima cara / nodo [mm] & 0.105 / 0.226 & \pend & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{desarrollo}
+
+\begin{pendiente}[Por completar: justificaci\'on del dise\~no elegido]
+Explicar el criterio (qu\'e pesa m\'as: acero o pernos), con qu\'e modelo de perno se dimensiona
+(el de nodo es el conservador, el de cara el m\'as realista), el margen que queda frente a cada
+admisible y qu\'e pasar\'ia con la carga constante del informe ($p = 0.3235$~MPa en todo el
+contorno: los casos \texttt{\_const} dan $\sim$2\,\% m\'as de tensi\'on y de fuerza en el perno).
+\end{pendiente}

@@ -1,0 +1,135 @@
+%======================================================================
+% a) Modelo MEF 3D propio y verificacion
+%======================================================================
+\newpage
+\section*{a) Modelo de elementos finitos 3D}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{1. C\'odigo y elementos}
+El c\'odigo (repositorio \texttt{T4-ICM3323}) extiende a 3D el solver de las tareas anteriores y
+est\'a ordenado en las mismas etapas: malla, interpolaci\'on, matrices, resoluci\'on y gr\'aficos.
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Elementos:} hexaedros isoparam\'etricos H8, H20 (serend\'ipito) y H27 (lagrangiano),
+  cuyas caras son los Q4, Q8 y Q9 del c\'odigo 2D. Cada nodo tiene 3 GDL $(u_x,u_y,u_z)$ y
+  \[
+    \mathbf K^e = \int_{-1}^{1}\!\int_{-1}^{1}\!\int_{-1}^{1}
+    \mathbf B^{\mathsf T}\mathbf D\,\mathbf B\,\lvert\mathbf J\rvert\,d\xi\,d\eta\,d\zeta,
+  \]
+  integrada con Gauss ($2^3$ puntos en H8, $3^3$ en H20 y H27).
+  \item \textbf{Carga:} la presi\'on $p(y)$ act\'ua sobre la cara exterior de las planchas y se
+  integra como fuerzas nodales equivalentes sobre las caras Q9 de los H27.
+  \item \textbf{Pernos:} son las condiciones de borde. Se usan dos modelos:
+  \emph{perno de nodo} ($\mathbf u = \mathbf 0$ en un nodo de la cara exterior, act\'ua como r\'otula,
+  como en el informe) y \emph{perno de cara} ($\mathbf u = \mathbf 0$ en los 9 nodos de la cara de un
+  hexaedro de $50\times50$~mm, un apoyo de \'area finita).
+  \item \textbf{Simetr\'ia:} geometr\'ia, pernos y carga son sim\'etricos en $x = 0$ y en $z = L/2$
+  (no en $y$: el radier tiene m\'as presi\'on que el techo), as\'i que se resuelve un cuarto con
+  $u_n = 0$ en cada plano. El cuarto reproduce al modelo completo a $\sim10^{-11}$ (relativo).
+  \item \textbf{Extremos} $z = 0$ y $z = L$ \textbf{libres}: solo los pernos sostienen el blindaje.
+\end{itemize}
+\end{desarrollo}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/malla_tunel_libre.png}{0.55}{Malla H27 del cuarto de modelo con pernos y presi\'on}
+\caption{Malla del cuarto de modelo ($x \ge 0$, $z \le L/2$): H27 con $h = 50$~mm y un elemento en
+el espesor; 2175 elementos, 27\,063 nodos y 81\,189 GDL ($t = 18$~mm, paso 500~mm). En rojo los
+nodos con apoyo (pernos y planos de simetr\'ia), en azul la presi\'on.}
+\label{fig:t4-malla}
+\end{figure}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{2. Verificaci\'on del c\'odigo}
+Antes de resolver el t\'unel se verific\'o cada elemento (\texttt{codigo/pruebas/}):
+\begin{itemize}[itemsep=3pt]
+  \item Revisiones b\'asicas en H8, H20 y H27 distorsionados: $N_i(\boldsymbol\xi_j) = \delta_{ij}$,
+  partici\'on de la unidad, derivadas contra diferencias finitas, \emph{patch test}, rotaci\'on
+  r\'igida, volumen y los 6 modos de energ\'ia nula.
+  \item \textbf{Barra en flexi\'on pura} contra la soluci\'on exacta de Saint-Venant
+  (figura~\ref{fig:t4-flexion}): el H8 se traba (\emph{shear locking}) y da 0.70 de la flecha exacta;
+  H20 y H27 dan el resultado exacto.
+  \item \textbf{Pa\~no de plancha entre pernos} contra la placa de Kirchhoff (serie de Fourier),
+  al refinar la malla (figura~\ref{fig:t4-pano}).
+\end{itemize}
+\end{desarrollo}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/barra_flexion.png}{1.0}{Barra en flexi\'on pura: H8, H20 y H27 vs soluci\'on exacta}
+\caption{Barra en flexi\'on pura: deformada (arriba) y error respecto a la soluci\'on exacta (abajo)
+con H8, H20 y H27.}
+\label{fig:t4-flexion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/comparacion_pano.png}{0.95}{Pa\~no entre pernos vs Kirchhoff al refinar la malla}
+\caption{Pa\~no entre pernos ($t = 18$~mm, paso 300~mm): flecha y tensi\'on en el centro divididas
+por la soluci\'on de Kirchhoff, en funci\'on de los GDL, para cada elemento y n\'umero de capas en el
+espesor.}
+\label{fig:t4-pano}
+\end{figure}
+
+\begin{pendiente}[Por completar: discusi\'on de la verificaci\'on]
+Ideas a comentar:
+\begin{itemize}[itemsep=2pt]
+  \item Por qu\'e el H8 sufre \emph{shear locking} en una plancha delgada con un elemento en el espesor
+  (flecha 0.70 de la exacta en flexi\'on pura; 0.74 de Kirchhoff en el pa\~no con la malla m\'as fina)
+  y por qu\'e el H20/H27 no.
+  \item Por qu\'e basta \textbf{un} H27 en el espesor (la flexi\'on de placa es lineal en el espesor
+  y el H27 la representa exacta).
+  \item Con cu\'antos GDL el H27 llega a $\pm1$\,\% de Kirchhoff, y la elecci\'on final
+  ($h = 50$~mm, H27, 1 capa).
+\end{itemize}
+\end{pendiente}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{3. C\'omo se mide la tensi\'on}
+Un perno es un apoyo puntual: la tensi\'on junto a \'el es singular y crece al refinar la malla (en el
+caso base el m\'aximo global es 192~MPa a 35~mm de un perno, y con perno de nodo, $t = 12$~mm y paso 600~mm, llega a 1046~MPa
+justo en el perno). Lo mismo
+pasa en el v\'ertice interior de cada esquina del t\'unel (acero a 270$^\circ$, esquina reentrante).
+Por eso la m\'etrica de dise\~no es el \textbf{von Mises del pa\~no}, $\sigma_{VM,\text{pa\~no}}$:
+el m\'aximo excluyendo los nodos a menos de 100~mm de los pernos y del eje de las esquinas. Esa
+tensi\'on s\'i converge (78.6 $\to$ 80.7~MPa entre $h = 50$ y $25$~mm, perno de cara, $t = 18$~mm,
+paso 500~mm), mientras que el m\'aximo en la esquina sigue creciendo (103 $\to$ 111~MPa).
+\end{desarrollo}
+
+%----------------------------------------------------------------------
+\subsection*{Caso base: $t = 18$~mm, paso 500~mm, perno de cara}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/cl_t18_p500_3d.png}{0.9}{Deformada 3D y von Mises del caso base}
+\caption{Caso base (cuarto reflejado al t\'unel completo): deformada amplificada y von Mises.}
+\label{fig:t4-base-3d}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/cl_t18_p500_desarrollo.png}{1.0}{Desarrollo del contorno: u normal, von Mises y pernos}
+\caption{Contorno del t\'unel desenrollado (derecha, techo, izquierda, piso): desplazamiento hacia
+adentro, von Mises en las caras interior y exterior y tracci\'on en cada perno. Flecha m\'axima
+0.822~mm en la pared lateral; perno m\'as cargado 58.3~kN (promedio 46.3~kN).}
+\label{fig:t4-base-desarrollo}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/cl_t18_p500_seccion.png}{0.85}{Corte por el pa\~no de mayor flecha}
+\caption{Secci\'on transversal por el pa\~no de mayor flecha.}
+\label{fig:t4-base-seccion}
+\end{figure}
+
+\begin{pendiente}[Por completar: an\'alisis del caso base]
+Ideas a comentar:
+\begin{itemize}[itemsep=2pt]
+  \item D\'onde est\'a la flecha m\'axima (paredes laterales, las m\'as largas, entre filas de pernos)
+  y por qu\'e el techo flecta menos que el piso (menos presi\'on).
+  \item Forma de la tensi\'on: momento negativo sobre los pernos (cara exterior) y positivo en el
+  centro del pa\~no; $\sigma_{VM,\text{pa\~no}} = 79.1$~MPa vs admisible 235~MPa (34\,\%).
+  \item Reparto de la carga entre pernos: los de las esquinas y bordes llevan menos; comparar el
+  m\'aximo (58.3~kN) con el \'area tributaria $p\,p^2 = 80.9$~kN.
+  \item Equilibrio: suma de reacciones = fuerza de presi\'on total.
+\end{itemize}
+\end{pendiente}

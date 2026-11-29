@@ -1,0 +1,158 @@
+%======================================================================
+% c) Comparacion: codigo propio vs PyNite vs Nastran
+%======================================================================
+\newpage
+\section*{c) Comparaci\'on con otros programas: PyNite y Nastran}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{1. Programas y modelos}
+El mismo problema se resolvi\'o con tres programas. Lo que cambia entre ellos es sobre todo el
+\textbf{tipo de elemento}: el c\'odigo propio modela la plancha como s\'olido, mientras que PyNite
+(librer\'ia abierta de Python, versi\'on 2.0.2) no tiene elementos s\'olidos y la modela como
+\textbf{l\'amina} en la superficie media. Para que la comparaci\'on sea justa, el modelo de PyNite usa
+la misma malla y las mismas posiciones de pernos (llama a la funci\'on \texttt{malla\_tunel} del c\'odigo
+propio), y la presi\'on se escala por (largo exterior)/(largo medio) de cada pared para que la fuerza
+total sea la del s\'olido (sin eso la l\'amina recibir\'ia entre 0.8 y 1.3\,\% menos).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.26\linewidth}p{0.26\linewidth}p{0.2\linewidth}@{}}
+\toprule
+ & C\'odigo propio (s\'olido) & PyNite (l\'amina) & Nastran\\
+\midrule
+Elemento & H27, 1 en el espesor & \texttt{Quad} MITC4 (membrana + flexi\'on, 6 GDL/nodo) & \pend\\
+Malla & $h = 50$~mm, $\sim$2200 elem. (cuarto) & $h = 50$~mm, $\sim$2200 elem. (cuarto) & \pend\\
+GDL resueltos & $\sim$81 mil & $\sim$14 mil & \pend\\
+Simetr\'ia & cuarto, $u_n = 0$ en $x = 0$ y $z = L/2$ & cuarto; en $x = 0$: $D_X, R_Y, R_Z$; en $z = L/2$: $D_Z, R_X, R_Y$ & \pend\\
+Perno de nodo & $\mathbf u = 0$ en 1 nodo & $D_X = D_Y = D_Z = 0$ en 1 nodo & \pend\\
+Perno de cara & 9 nodos de una cara de $50\times50$~mm & 4 nodos de un Quad de $50\times50$~mm empotrados & \pend\\
+Presi\'on & cara exterior & superficie media, escalada & \pend\\
+Tensi\'on & nodal promediada & centro de cada Quad, fibras $\pm t/2$ & \pend\\
+Tiempo por caso & $\sim$25~s & $\sim$7~s & \pend\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{desarrollo}
+
+\begin{pendiente}[Por completar: modelo en Nastran]
+Describir el modelo comercial (Inventor Nastran / Autodesk Nastran): elemento (\texttt{CQUAD4} /
+\texttt{CQUAD8} l\'amina o \texttt{CHEXA}/\texttt{CTETRA} s\'olido), malla, c\'omo se modelan los pernos
+(restricci\'on puntual o en un parche de $50\times50$~mm), simetr\'ia o modelo completo, y c\'omo se
+aplica la presi\'on hidrost\'atica (variable con $y$). Ojo: debe ser \emph{el mismo} problema (mismo
+$t$, paso, extremos libres y carga) para que las diferencias sean solo del programa.
+\end{pendiente}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{2. C\'odigo propio vs PyNite: 54 casos}
+Se corrieron con PyNite los mismos 27 casos de cada modelo de perno del barrido. Raz\'on
+PyNite/c\'odigo propio (mediana y rango, extremos libres):
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+M\'etrica & Perno de cara & Perno de nodo\\
+\midrule
+Flecha m\'axima & 0.95 (0.87 -- 1.01) & 1.10 (1.00 -- 1.16)\\
+von Mises en el pa\~no & 0.93 (0.83 -- 1.08) & 0.98 (0.91 -- 1.00)\\
+von Mises en el centro del pa\~no & 0.94 (0.86 -- 0.99) & 1.04 (0.94 -- 1.09)\\
+Tracci\'on m\'axima en un perno & 1.00 (1.00 -- 1.01) & 1.02 (1.01 -- 1.02)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{desarrollo}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/comparacion_solido_lamina_libres.png}{1.0}{PyNite vs MEF 3D, 27 casos por modelo de perno}
+\caption{PyNite (l\'amina) contra el c\'odigo propio (s\'olido H27) en los 54 casos. L\'inea
+punteada: igualdad; banda gris: $\pm10$\,\%. Arriba perno de cara, abajo perno de nodo.}
+\label{fig:t4-pynite-scatter}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/pynite_t18_p500_cara_libre_desarrollo.png}{1.0}{PyNite: desarrollo del caso base}
+\caption{PyNite, caso base ($t = 18$~mm, paso 500~mm, perno de cara): comparar con la
+figura~\ref{fig:t4-base-desarrollo} del c\'odigo propio.}
+\label{fig:t4-pynite-base}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\linewidth}\centering
+\figuraT{T4/figuras/pynite_t18_p500_cara_libre_3d.png}{1.0}{PyNite: 3D del caso base}
+\caption{Caso base, deformada 3D.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\linewidth}\centering
+\figuraT{T4/figuras/pynite_t12_p600_nodo_libre_3d.png}{1.0}{PyNite: 3D del caso l\'imite}
+\caption{$t = 12$~mm, paso 600~mm, perno de nodo.}
+\end{subfigure}
+\caption{Resultados de PyNite (l\'amina) reflejados al t\'unel completo.}
+\end{figure}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{3. Los tres programas en los casos clave}
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccc|ccc|ccc|ccc@{}}
+\toprule
+ & & & \multicolumn{3}{c|}{Flecha $w_{\max}$ [mm]} & \multicolumn{3}{c|}{$\sigma_{VM,\text{pa\~no}}$ [MPa]}
+ & \multicolumn{3}{c}{$T_{\max}$ [kN]}\\
+Perno & $t$ & $p$ & Propio & PyNite & Nastran & Propio & PyNite & Nastran & Propio & PyNite & Nastran\\
+\midrule
+cara & 12 & 500 & 2.624 & 2.622 & \pend & 172.4 & 171.7 & \pend & 58.2 & 58.4 & \pend\\
+cara & 12 & 600 & 3.430 & 3.462 & \pend & 203.3 & 219.6 & \pend & 65.3 & 65.5 & \pend\\
+cara & 18 & 500 & 0.822 & 0.792 & \pend & 79.1 & 76.0 & \pend & 58.3 & 58.5 & \pend\\
+cara & 18 & 600 & 1.070 & 1.043 & \pend & 94.4 & 97.4 & \pend & 65.5 & 65.6 & \pend\\
+\addlinespace[2pt]
+nodo & 12 & 500 & 4.699 & 5.407 & \pend & 247.1 & 244.5 & \pend & 61.0 & 62.0 & \pend\\
+nodo & 12 & 600 & 5.522 & 6.208 & \pend & 299.8 & 289.3 & \pend & 68.5 & 69.6 & \pend\\
+nodo & 18 & 500 & 1.445 & 1.620 & \pend & 110.2 & 108.9 & \pend & 61.1 & 62.1 & \pend\\
+nodo & 18 & 600 & 1.692 & 1.860 & \pend & 136.8 & 129.2 & \pend & 68.7 & 69.8 & \pend\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{desarrollo}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\linewidth}\centering
+\figuraT{T4/figuras/nastran_malla.png}{1.0}{Nastran: malla con pernos y presi\'on}
+\caption{Malla y condiciones de borde.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\linewidth}\centering
+\figuraT{T4/figuras/nastran_desplazamiento.png}{1.0}{Nastran: desplazamiento normal}
+\caption{Desplazamiento.}
+\end{subfigure}\\[6pt]
+\begin{subfigure}[b]{0.7\linewidth}\centering
+\figuraT{T4/figuras/nastran_von_mises.png}{1.0}{Nastran: von Mises (escala hasta 235 MPa)}
+\caption{von Mises.}
+\end{subfigure}
+\caption{Resultados de Nastran para el caso base ($t = 18$~mm, paso 500~mm).}
+\label{fig:t4-nastran}
+\end{figure}
+
+\begin{pendiente}[Por completar: discusi\'on de la comparaci\'on]
+Ideas a comentar:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{La fuerza en los pernos es la misma} en los programas (raz\'on 1.00--1.02): depende
+  del equilibrio y del paso, no del elemento.
+  \item \textbf{Flecha y tensi\'on del pa\~no coinciden dentro de $\sim\pm10$\,\%}. Con perno de nodo
+  la l\'amina flecta m\'as ($+10$\,\%), con perno de cara algo menos ($-5$\,\%): por qu\'e
+  (\'area del apoyo en la superficie media vs en la cara exterior, deformaci\'on por corte, rigidez de
+  la esquina modelada como arista de l\'amina vs bloque macizo).
+  \item \textbf{El modelo de perno cambia m\'as el resultado que el programa}: pasar de nodo a cara
+  reduce la flecha a $\sim$0.6 y la tensi\'on del pa\~no a $\sim$0.7 en ambos programas
+  (p.\,ej. $t = 18$, $p = 500$: 1.445 $\to$ 0.822~mm y 110 $\to$ 79~MPa).
+  \item Singularidades: la l\'amina no tiene la esquina reentrante del s\'olido; la tensi\'on de
+  PyNite se eval\'ua en el centro de cada Quad.
+  \item \textbf{La conclusi\'on de dise\~no es la misma} con los dos (o tres) programas: qu\'e
+  combinaciones cumplen y cu\'ales no.
+  \item Costo: 81 mil GDL del s\'olido contra 14 mil de la l\'amina, y qu\'e gana el s\'olido
+  (tensi\'on en todo el espesor, sin hip\'otesis de placa).
+  \item Nastran: d\'onde cae respecto a los otros dos y por qu\'e.
+\end{itemize}
+\end{pendiente}
