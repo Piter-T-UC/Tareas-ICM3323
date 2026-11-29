@@ -76,7 +76,7 @@ def verificar(n=7, h=1e-7):
     print(f"Error relativo deformaciones (u) vs Hooke(sigma): {err:.1e}")
 
 
-
+# basicamente creo la malla y calculo para los puntos asi puedo dps graficar
 def malla_polar(L=5 * a, nr=200, nt=360):
     r = a * np.logspace(0, np.log10(np.sqrt(2) * L / a), nr)
     th = np.linspace(-np.pi, np.pi, nt)

@@ -102,56 +102,24 @@ Elementos & GDL & $K_t$ & error $K_t$\\
 \end{center}
 
 El error de $K_t$ baja al refinar, pero cada vez menos: de $3.6$\,\% a
-$0.9$\,\%, y entre las dos \'ultimas mallas $K_t$ cambia solo $0.004$. El error
-parece no tender a cero sino a un valor del orden de $0.7$\,\% ($K_t\approx3.02$,
-extrapolando la tendencia), que ser\'ia la diferencia de modelo entre la placa
-finita y la infinita, coherente con el $3.01$ de Heywood.
+$0.9$\,\%, y entre las dos \'ultimas mallas $K_t$ cambia solo $0.004$.
 \end{desarrollo}
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{3. ¿Por qu\'e el c\'odigo no tiene que dar exactamente Kirsch?}
 
-La comparaci\'on no es entre dos soluciones del \emph{mismo} problema. Hay dos
-fuentes de diferencia, y conviene separarlas:
 
-\textbf{(i) Error de discretizaci\'on del c\'odigo.} Baja al refinar la malla; se
-mide comparando la malla 1 con la malla 2.
+Al comparar ambas soluciones tenemos dos problemas refinamiento de malla y que tanto es infinito. Para el caso de refinar, se utilizaron 2 mallas una mas fina que la otra y se puede ver que en verdad el cambio de una y otra es minimo comparado con Kirsch, tambien tener en cuenta que la solucion de Kirsch es una solucion que toma bastantes supuestos, muy util esos supuestos pero no existe ninguna placa infinita. Un ejemplo de esto es que en el borde se esperan tensiones  $\sigma_{yy}=0 $ MPa, pero el codigo da cercano a $\sigma_{yy}=0.37$ MPa.
 
-\textbf{(ii) Diferencia de modelo: placa finita contra placa infinita.} Kirsch
-supone una placa infinita, mientras que el modelo tiene ancho $d=400$ mm y la
-carga aplicada a $L=20a$ del centro del agujero.
-\begin{itemize}[itemsep=3pt]
-  \item \textbf{Ancho finito.} Como la carga total tiene que pasar por la
-  secci\'on neta ($d-2r$ en vez de $d$), la tensi\'on media en la secci\'on del
-  agujero sube y $K_t$ supera 3. Este es exactamente el caso de la Fig.~52:
-  Howland encontr\'o, para $2r=d/2$, $\sigma_\theta=4.3S$ en $n$ y $0.75S$ en el
-  borde $m$. Para $2r/d=0.05$, la aproximaci\'on de Heywood (recopilada en
-  Peterson's \emph{Stress Concentration Factors}),
-  \[
-  K_t \approx \frac{2+(1-\lambda)^3}{1-\lambda},\qquad \lambda=\frac{2r}{d}=0.05
-  \quad\Longrightarrow\quad K_t\approx3.01 ,
-  \]
-  da un valor de referencia para la placa de ancho finito, referido a la
-  tensi\'on bruta $S$. Con $d=20\,(2r)$ el efecto del ancho ya es muy chico.
-  \item \textbf{Largo finito.} Kirsch dice que en $x=L$ la tensi\'on no es
-  uniforme: $\sigma_{xx}=99.38$ MPa en C y $100.13$ MPa en D. El modelo, en
-  cambio, impone $S=100$ MPa uniforme en todo ese borde. Por eso en C y D el c\'odigo
-  \emph{no puede} coincidir exactamente con Kirsch, por fina que sea la malla.
-  Con $L=20a$ la diferencia es menor al 1\,\%.
-  \item \textbf{Borde libre $y=L$.} En la placa infinita hay tensiones
-  $\sigma_{yy}\ne0$ en $y=L$ (en D, $\sigma_{yy}=0.37$ MPa); en el modelo ese
-  borde est\'a libre y obliga a $\sigma_{yy}=0$.
-\end{itemize}
 
-\textbf{Discusi\'on con los n\'umeros.}
+Respecto a los numeros
 \begin{itemize}[itemsep=3pt]
   \item \textbf{Concentraci\'on de tensiones.} El c\'odigo da $K_t=3.07$ (malla 1) y
-  $3.04$ (malla 2), contra $3.00$ de Kirsch y $3.01$ de Heywood para
-  $2r/d=0.05$: la diferencia con Kirsch es de $2.3$\,\% en la malla 1 y de
+  $3.04$ (malla 2), contra $3.00$ de Kirsch. La diferencia con Kirsch es de $2.3$\,\% en la malla 1 y de
   $1.3$\,\% en la malla 2.
   \item \textbf{Discretizaci\'on contra placa finita.} Al refinar, $K_t$ baja de
   $3.07$ a $3.04$ entre las mallas 1 y 2 y a $3.027$ con la malla m\'as fina, y
-  se acerca al valor de la placa finita, que Heywood da como $3.01$. Entonces la
+  se acerca al valor de la placa finita. Entonces la
   mayor parte de la diferencia con Kirsch en las mallas usadas es error de
   discretizaci\'on, y lo que quedar\'ia al refinar (del orden de $0.02$) es el
   efecto de la placa finita.
@@ -159,8 +127,7 @@ carga aplicada a $L=20a$ del centro del agujero.
   $-103.0$ MPa, o sea $|\sigma_{yy}|>S$ en $5$ y $3$\,\%. Como el error baja
   con la malla, es sobre todo discretizaci\'on: junto al agujero el gradiente es
   alto y las tensiones nodales, que salen de derivar los desplazamientos, son la
-  parte menos precisa de la soluci\'on. El ancho finito aporta poco, porque con
-  $d=20\,(2r)$ la secci\'on neta casi no cambia.
+  parte menos precisa de la soluci\'on.
   \item \textbf{Desplazamientos.} Los del c\'odigo salen entre $0.6$ y $1.7$\,\%
   mayores que los de Kirsch. Es razonable por dos motivos que empujan en el
   mismo sentido: el modelo aplica $S=100$ MPa uniforme en todo $x=L$ mientras
