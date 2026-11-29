@@ -1,13 +1,10 @@
+#en esta funcion me ayudo la Ia porque para hacer la malla se consume mucho tiempo a mano en especial con un Q9
 import numpy as np
 
 from etapa1_malla.elementos import ELEMENTOS, lados, tipo_elemento
 from etapa1_malla.cargas import puntos_lado
 
 
-## Mallador por bloques. Toda la geometria va en floats SI (metros); el problema le pone
-## las unidades despues (xy * ureg.meter).
-## Una region se arma con bloques de 4 lados (rectos o curvos): cada bloque se malla
-## estructurado con interpolacion transfinita (Coons) y despues se juntan con unir().
 
 
 ## Lado recto de p0 a p1 como funcion f(s) -> (n_pts, 2), s en [0, 1]
@@ -52,13 +49,7 @@ def _compactar(xy, conectividad):
     return xy[usados], _como_matriz([[nuevo[n] for n in nodos] for nodos in conectividad])
 
 
-## Malla estructurada de un bloque de 4 lados
-## esquinas: 4 puntos en sentido antihorario c0, c1, c2, c3
-## nx: elementos en la direccion c0 -> c1 (xi), ny: elementos en la direccion c0 -> c3 (eta)
-## lados: dict opcional {k: f(s)} para lados curvos (los que falten son rectos), recorridos asi:
-##   0: c0 -> c1    1: c1 -> c2    2: c3 -> c2    3: c0 -> c3
-## razon = (rx, ry): ultimo elemento / primero en cada direccion (1 = uniforme)
-## Devuelve xy (n, 2) y conectividad (n_elem, n_nodos): una fila de nodos por elemento
+
 def bloque(esquinas, nx, ny, tipo="Q4", lados=None, razon=(1, 1)):
     if tipo not in ELEMENTOS:
         raise ValueError(f"tipo '{tipo}' no existe (opciones: {list(ELEMENTOS)})")
@@ -117,10 +108,6 @@ def unir(*mallas, tol=1e-9):
     return xy[primero[orden]], _como_matriz([[nuevo[n] for n in nodos] for nodos in conectividad])
 
 
-## ---------------------------------------------------------------------------------------------
-## Seleccion por condicion geometrica en(x, y) -> bool, con x, y en metros.
-## Ej: en = lambda x, y: np.isclose(y, 0)
-## ---------------------------------------------------------------------------------------------
 
 def _sin_unidades(xy):
     return np.asarray(xy.to("meter").magnitude if hasattr(xy, "magnitude") else xy, dtype=float)

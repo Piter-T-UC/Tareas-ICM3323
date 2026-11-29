@@ -3,7 +3,7 @@
 %======================================================================
 \newpage
 \section*{a) Soluci\'on por el m\'etodo de elementos finitos}
-
+EL problema finalmente es de mecanica de materiales (Problema de Kirsch) por ende el resto del codigo se le hara referencia como problema de Kirsch para hacer referencia 
 El problema se resolvi\'o con un c\'odigo propio de elasticidad plana en Python,
 ordenado por etapas igual que en las tareas anteriores (malla $\to$
 interpolaci\'on $\to$ matrices $\to$ resolver $\to$ graficar). El c\'odigo est\'a
@@ -62,17 +62,7 @@ Tensiones & en los nodos, promediadas entre elementos vecinos \\
 \end{tabular}
 \end{center}
 
-\textbf{Justificaci\'on breve.}
-\begin{itemize}[itemsep=2pt]
-  \item $d/2r=20\ge4$: seg\'un Timoshenko, con $d/2r\ge4$ el error de usar la
-  soluci\'on de placa infinita para $(\sigma_\theta)_{\max}$ ya es menor al 6\,\%.
-  \item $L/a=20$: el borde cargado queda lejos del agujero. Con una placa m\'as
-  chica ($L=5a$) se obtuvo $K_t\approx3.36$, un 12\,\% sobre Kirsch, por el
-  tama\~no finito de la placa; con $L=20a$ esa diferencia baja a menos del 1\,\%
-  (ver b).
-  \item Tensi\'on plana: la placa es delgada y sin cargas fuera del plano.
-  \item 1/4 de placa: la geometr\'ia y la carga son sim\'etricas respecto a $x$ e $y$.
-\end{itemize}
+En este caso los valores usados son validos porque la razon entre  $d/2r=20\ge4$: seg\'un Timoshenko, con $d/2r\ge4$ el error de usar la soluci\'on de placa infinita para $(\sigma_\theta)_{\max}$ ya es menor al 6\,\%.
 \end{desarrollo}
 
 %----------------------------------------------------------------------
@@ -145,11 +135,11 @@ $y=L$ y $r=a$ & $\bar{\mathbf{t}}=\mathbf{0}$ (libre) & nada (no aportan a $\mat
 \begin{desarrollo}{3. Integraci\'on num\'erica}
 
 Con la formulaci\'on de desplazamientos se llega a $\mathbf{K}\,\mathbf{U}=\mathbf{F}$,
-con dos tipos de integrales por elemento: una en el \textbf{interior} (rigidez) y
-otra en los \textbf{lados cargados} (fuerzas). Ambas se calculan con Gauss--Legendre
+con dos tipos de integrales por elemento: una en el \text{interior} (rigidez) y
+otra en los \text{lados cargados} (fuerzas). Ambas se calculan con Gauss--Legendre
 en el elemento de referencia.
 
-\textbf{Interior: matriz de rigidez.}
+\text{Interior: matriz de rigidez.}
 \[
 \mathbf{K}^{(e)}=\int_{A^{(e)}}\mathbf{B}^T\mathbf{D}\,\mathbf{B}\,t\,dA
 \;\approx\;\sum_{i=1}^{9} w_i\,\mathbf{B}_i^T\mathbf{D}\,\mathbf{B}_i\,t\,\det\mathbf{J}_i
@@ -164,7 +154,7 @@ en el elemento de referencia.
   exacta ah\'i, pero su error es despreciable frente al de la malla.
 \end{itemize}
 
-\textbf{Bordes: fuerzas nodales equivalentes.}
+\text{Bordes: fuerzas nodales equivalentes.}
 \[
 \mathbf{f}_i=\int_{\Gamma^{(e)}}N_i\,\mathbf{q}\,ds
 \;\approx\;\sum_{p=1}^{4} w_p\,N_i(s_p)\,\mathbf{q}(s_p)\left\lVert\tfrac{d\mathbf{x}}{ds}\right\rVert_p,

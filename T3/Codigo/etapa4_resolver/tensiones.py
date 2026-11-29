@@ -10,7 +10,6 @@ from etapa3_matrices.gen_matriz_global import dofs_elemento
 ## Tensiones sigma = D B u_e evaluadas en los nodos de cada elemento
 ##   sigma = [sxx, syy, txy] [Pa], B en las coordenadas naturales de cada nodo
 ## Un nodo compartido recibe un valor de cada elemento vecino -> se promedian
-## (dentro de un elemento el campo es continuo, entre elementos salta un poco)
 ## xy: pint, U: vector global (2 n_nodos) [m], D: matriz_D [Pa]
 ## Devuelve sigma_nodos (n_nodos, 3) promediado y sigma_elem [(n_nodos_e, 3), ...] sin promediar
 def calc_tensiones(xy, conectividad, U, D):
@@ -32,4 +31,4 @@ def calc_tensiones(xy, conectividad, U, D):
 ## Von Mises en tension plana [Pa] a partir de sigma (..., 3) = [sxx, syy, txy]
 def von_mises(sigma):
     sxx, syy, txy = sigma[..., 0], sigma[..., 1], sigma[..., 2]
-    return np.sqrt(sxx**2 - sxx*syy + syy**2 + 3*txy**2)
+    return np.sqrt(sxx**2 - sxx*syy + syy**2 + 3*txy**2)# vm para 2d

@@ -7,44 +7,18 @@
 %----------------------------------------------------------------------
 \begin{desarrollo}{1. Programa y tipo de an\'alisis}
 
-Como programa comercial us\'e \textbf{Autodesk Inventor Nastran} (solver
+Como programa comercial us\'e \text{Autodesk Inventor Nastran} (solver
 Autodesk Nastran), con un an\'alisis \emph{est\'atico lineal}. A diferencia de
 mi c\'odigo, el programa parte de la pieza CAD (\texttt{parte1.ipt}), genera la
 malla autom\'aticamente y entrega los campos ya post-procesados.
 
-Hay dos formas razonables de modelar la placa en un programa comercial:
-\begin{itemize}[itemsep=3pt]
-  \item \textbf{Elementos 2D (placa/l\'amina) en la superficie media}, con
-  espesor $t$. Con carga solo en el plano, una l\'amina trabaja como membrana y
-  el resultado es equivalente a tensi\'on plana. Es lo m\'as comparable con mi
-  c\'odigo. Los elementos t\'ipicos de Nastran son \texttt{CQUAD8} (cuadril\'atero
-  de 8 nodos, \emph{serend\'ipito}, el Q8 de mi c\'odigo) y \texttt{CTRIA6}
-  (tri\'angulo de 6 nodos, el T6).
-  \item \textbf{Elementos s\'olidos 3D} (tetraedros de 10 nodos) en todo el
-  volumen de la pieza. No necesita la hip\'otesis de tensi\'on plana, pero tiene
-  muchos m\'as GDL y la tensi\'on puede variar un poco a trav\'es del espesor.
-\end{itemize}
-
-\textbf{Ojo con los GDL de las l\'aminas.} Los elementos de l\'amina de Nastran
-tienen 6 GDL por nodo (3 traslaciones y 3 rotaciones), no 2 como en elasticidad
-plana. Con carga en el plano los GDL fuera del plano no trabajan, pero hay que
-restringirlos (o al menos uno por cuerpo) para que la rigidez no quede singular.
+En este caso se modelo modelo mediente una placa de grosor $10mm$, la discretización fue hecha con elementos 3D, debido a problemas con los Shell elements, los cuales generaban problemas de discretización y de valores (generaban aproximadamente 3/2 de la solución, no tenia sentido), por ende los elementos 3D generaban una solucion mas fiel a la real, mientras que el ancho sea pequeño.
 \end{desarrollo}
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{2. Modelo en el programa comercial}
 
-Para que la comparaci\'on sea justa, el modelo comercial debe resolver
-\emph{el mismo problema} que el apartado a): misma geometr\'ia, material,
-espesor, condiciones de borde y carga. As\'i las diferencias que queden se
-deben solo a la malla y al tipo de elemento.
-
-En el programa se model\'o un cuarto de la placa, igual que en el apartado a),
-con simetr\'ia en los bordes $x=0$ e $y=0$ y la tracci\'on $S=100$ MPa aplicada
-en el borde $x=L$ (figura de condiciones de borde). La malla es autom\'atica y
-se refin\'o en el borde importante, el del agujero, donde se usaron
-\textbf{100 elementos}, porque ah\'i est\'a el gradiente de tensiones y el
-m\'aximo.
+Para que la comparacion sea justa se modela exactamente el mismo dominio, se aplican las condiciones de borde para que calcen con las del codigo, aprovehcando la simetria del problema, y se le aplica una fuerza en el borde, normal a la superficie de -100Mpa, fisicamente representa lo mismo porque la normal apunta hacia adentro, entonces con cambiarlo a -100Mpa las cargas apuntan en sentido contrario. Tambien para que la solucion sea mas exacta pero no tan cara los, los elementos son de 3 mm, pero hay una refinacion de 100 elementos en el borde curvo del agujero.
 
 \begin{center}
 \figuraT{T3/figuras/nastran_malla.png}{0.48}{Malla del programa comercial, con detalle del refinamiento junto al agujero.}\hfill
@@ -86,40 +60,27 @@ $\sigma_{VM,\max}$ [MPa] & $300.0$ & $301.0$ & $313.9$\\
 \end{tabular}
 \end{center}
 
-\textbf{Qu\'e esperar.} Si los dos modelos (mi c\'odigo y Nastran) resuelven el mismo problema
-(misma placa finita, mismas condiciones de borde), deber\'ian parecerse
-\emph{entre s\'i} m\'as que a Kirsch, porque los dos tienen el efecto de ancho y
-largo finitos discutido en b). Las diferencias entre mi c\'odigo y Nastran vienen
-de:
+Se debería esperar que las respuestas sean muy similares, mismo dominio mismas condiciones de borde (teoricamente misma matemática aunque uno sea 3D por supuestos), por ende se esperarian pocos cambios.
 \begin{itemize}[itemsep=3pt]
-  \item \textbf{Malla}: la m\'ia es estructurada y graduada a mano; la del
+  \item \text{Malla}: la m\'ia es estructurada y graduada a mano; la del
   programa es autom\'atica, no estructurada y en general con muchos m\'as
   elementos.
-  \item \textbf{Post-proceso de tensiones}: yo eval\'uo $\bm\sigma$ en los nodos
-  y promedio entre elementos; el programa puede mostrar valores en las esquinas,
+  \item \text{Post-proceso de tensiones}: yo eval\'uo $\bm\sigma$ en los nodos
+  y promedio entre elementos (por diferencias entre las derivadas); el programa puede mostrar valores en las esquinas,
   en los centroides o suavizados, y el m\'aximo en el borde del agujero depende de
   eso.
 \end{itemize}
-
-\textbf{Discusi\'on.}
+Entonces con esto, se puede decir de los resultados
 \begin{itemize}[itemsep=3pt]
   \item Los tres m\'etodos coinciden en lo esencial: concentraci\'on de
   tensiones en B, con $K_t=3.00$ (Kirsch), $3.04$ (c\'odigo creado) y $3.19$
   (Nastran). El c\'odigo creado queda a $1.3$\,\% de Kirsch y Nastran a $6.3$\,\%.
   \item Nastran difiere de mi c\'odigo en $5$\,\% en $K_t$ y en $4$\,\% en
   von Mises, m\'as que mi c\'odigo respecto de Kirsch. No es lo que esperaba
-  (que los dos modelos se parecieran m\'as entre s\'i). Lo atribuyo a la malla
-  autom\'atica y no estructurada, y a que la tensi\'on m\'axima en el borde del
-  agujero es un valor puntual muy sensible al tama\~no local del elemento y a
-  c\'omo el programa post-procesa las tensiones, aun con los $100$ elementos en
-  ese borde.
+  (que los dos modelos se parecieran m\'as entre s\'i). Lo atribuyo mayoritariamente a la malla
+  autom\'atica, ademas el postprocesamiento de los resultados.
   \item Los desplazamientos, en cambio, casi no dependen de la malla:
   $0.102$ mm en Nastran contra $0.1013$ mm en mi c\'odigo ($0.7$\,\% de
   diferencia), porque son una cantidad global.
-  \item \textbf{Programa comercial:} importa la geometr\'ia CAD, mallado
-  autom\'atico y post-proceso listo, lo que ahorra mucho tiempo. \textbf{C\'odigo
-  propio:} se controla todo el modelo, se sabe exactamente qu\'e se integra y
-  c\'omo se calculan las tensiones, y se puede refinar de forma sistem\'atica
-  para estudiar la convergencia, como en b).
 \end{itemize}
 \end{desarrollo}
