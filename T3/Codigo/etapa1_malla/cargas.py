@@ -17,26 +17,18 @@ def puntos_lado(xy_m, nodos_lado, s):
 
 
 ## Pasa a N/m una traccion: si viene como presion (MPa, kPa, ...) se multiplica por el espesor,
-## si ya viene por metro de lado (kN/m, ...) se usa tal cual
 def _a_N_m(t, espesor):
     if t.check("[pressure]"):
         t = t*espesor
     return t.to(ureg.newton/ureg.meter).magnitude
 
 
-## Pasa cargas_dist a floats SI y busca el lado de cada carga en la malla.
-## Formato de entrada, como en T2:
-##   (n1, n2, tx, ty)                  constante en el lado
-##   (n1, n2, tx1, ty1, tx2, ty2)      lineal de n1 a n2
-##   n1, n2: nodos extremos (esquinas) del lado; si es cuadratico el nodo medio se busca solo
-##   t en ejes globales, como presion (MPa, kPa, ...: se multiplica por el espesor)
-##   o por metro de lado (kN/m, ...)
-## Devuelve [(e, nodos_lado, q1, q2), ...] con q en N/m y nodos_lado de n1 a n2
+
 def leer_cargas_dist(conectividad, cargas_dist, espesor):
     salida = []
     for carga in cargas_dist:
         n1, n2, *valores = carga
-        if len(valores) == 2:                        # constante
+        if len(valores) == 2:# constante
             valores = valores * 2
         if len(valores) != 4:
             raise ValueError(f"carga {carga}: el formato es (n1, n2, tx, ty) o (n1, n2, tx1, ty1, tx2, ty2)")
@@ -46,11 +38,6 @@ def leer_cargas_dist(conectividad, cargas_dist, espesor):
     return salida
 
 
-## Cargas por nodo -> formato de cargas_dist (por lado)
-## tracciones = [(nodo, tx, ty), ...]: valor de la traccion en cada nodo del borde cargado.
-## Se carga cada lado de borde que tenga sus dos esquinas en la lista (lineal entre ellas;
-## los nodos medios se pueden poner pero no se usan)
-## Ojo: en una esquina donde la traccion cambia de un borde a otro, hacer una lista por borde
 def lados_desde_nodos(conectividad, tracciones):
     t = {nodo: (tx, ty) for nodo, tx, ty in tracciones}
     salida = []

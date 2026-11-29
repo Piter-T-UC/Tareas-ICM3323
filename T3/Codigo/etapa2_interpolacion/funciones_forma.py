@@ -1,10 +1,7 @@
 import numpy as np
 
 
-## Coordenadas naturales (xi, eta) de los nodos locales, misma numeracion que elementos.py
-## (antihorario, esquinas -> medios -> centro).
-## Triangulos: xi = L2, eta = L3, L1 = 1 - xi - eta (coordenadas de area), nodos en (0,0) (1,0) (0,1)
-## Cuadrilateros: cuadrado [-1, 1] x [-1, 1]
+#aqui es donde tomo en cuenta todos los tipos de elementos distintos, hice un par el resto me ayudo a rellenar la IA
 NODOS_NATURALES = {
     "T3": np.array([[0, 0], [1, 0], [0, 1]], dtype=float),
     "T6": np.array([[0, 0], [1, 0], [0, 1], [0.5, 0], [0.5, 0.5], [0, 0.5]]),
@@ -74,5 +71,6 @@ def funciones_forma(tipo, xi, eta):
             N[k] = lx*ly
             dN[:, k] = [dlx*ly, lx*dly]
         return N, dN
-
+#todos los raise value me los hizo la IA para darme cuenta de cuando tenga un problema
+    
     raise ValueError(f"tipo '{tipo}' no existe (opciones: {list(NODOS_NATURALES)})")
