@@ -255,7 +255,7 @@ Ideas a comentar:
   \item D\'onde est\'a la flecha m\'axima (paredes laterales, las m\'as largas, entre filas de pernos)
   y por qu\'e el techo flecta menos que el piso (menos presi\'on).
   \item Forma de la tensi\'on: momento negativo sobre los pernos (cara exterior) y positivo en el
-  centro del pa\~no; $\sigma_{VM,\text{pa\~no}} = 79.1$~MPa vs admisible 235~MPa (34\,\%).
+  centro del pa\~no; $\sigma_{VM,\text{pa\~no}} = 79.1$~MPa vs l\'imite de 100~MPa (79\,\%).
   \item Reparto de la carga entre pernos: los de las esquinas y bordes llevan menos; comparar el
   m\'aximo (58.3~kN) con el \'area tributaria $p\,p^2 = 80.9$~kN.
   \item Equilibrio: suma de reacciones = fuerza de presi\'on total.
@@ -422,8 +422,8 @@ Desplaz.\ hacia el hormig\'on [mm] & 0.47 & 0.001\\
 \end{figure}
 
 %----------------------------------------------------------------------
-\begin{desarrollo}{7. Efecto del modelo de perno en todo el barrido}
-En los 24 casos hidrost\'aticos (6 espesores $\times$ 4 pasos), raz\'on perno de nodo / perno de cara:
+\begin{desarrollo}{7. Efecto del modelo de perno en 24 combinaciones}
+Se resolvieron 24 combinaciones de espesor y paso (6 espesores $\times$ 4 pasos) con los dos modelos de perno. Raz\'on perno de nodo / perno de cara:
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lcc@{}}
@@ -452,8 +452,7 @@ Ideas a comentar:
   es una r\'otula ideal ni un empotramiento perfecto de 50~mm; los dos acotan la respuesta real.
   \item Por qu\'e la tensi\'on junto al perno de nodo no es un valor de dise\~no (singularidad de una
   fuerza puntual) y por qu\'e se excluyen 100~mm (2 elementos) en los dos modelos.
-  \item El nodo central del perno de cara empuja: no es una compresi\'on f\'isica, es c\'omo un
-  elemento cuadr\'atico reparte un apoyo que adem\'as transmite momento.
+  \item El nodo central del perno de cara empuja: es c\'omo un H27 reparte un apoyo con momento.
   \item El corte $V$ (el informe solo verifica $T$): con perno de nodo llega a 50~kN, y a 96~kN con
   $t = 12$, $p = 600$ (mayor que $T$); con perno de cara es $\sim$0.3\,$T$. ?`Real o del apoyo puntual?
   \item La penetraci\'on en el hormig\'on con perno de nodo (qu\'e cambiar\'ia un modelo con

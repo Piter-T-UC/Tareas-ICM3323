@@ -30,10 +30,10 @@ hidrost\'atica con el conducto vac\'io:
   \item Modelar el blindaje con un c\'odigo propio de \textbf{elementos finitos 3D} (hexaedros
   isoparam\'etricos H8, H20 y H27), con los pernos como condiciones de borde. Verificar la
   implementaci\'on con casos de soluci\'on conocida y justificar el elemento y la malla usados.
-  \item \textbf{Optimizar la geometr\'ia}: barrer el espesor de plancha $t$ y la distribuci\'on de
-  pernos (paso $p$ de la grilla) y encontrar la combinaci\'on con menos acero y menos pernos que
-  cumpla la tensi\'on admisible de la plancha ($\sigma_{VM} \le 235$~MPa), la capacidad del perno
-  ($T \le 69.3$~kN) y una flecha razonable. Comparar con el dise\~no original.
+  \item \textbf{Optimizar la geometr\'ia}: estudiar 3 placas de distinto espesor y 8 distribuciones
+  de pernos para una misma placa, y mezclar la mejor placa con la mejor distribuci\'on para obtener
+  el blindaje con menos acero y menos pernos que cumpla $\sigma_{VM} \le 100$~MPa en la plancha y
+  la capacidad del perno ($T \le 69.3$~kN). Comparar con el dise\~no original.
   \item Comparar los resultados del c\'odigo propio con los de otros programas de elementos finitos:
   \textbf{PyNite} (modelo de l\'amina) y un programa comercial (\textbf{Nastran}). Discutir las
   diferencias de modelado y de resultados.
@@ -172,7 +172,8 @@ Distancia del perno al borde & $e$ & 125~mm\\
 M\'odulo de Young / Poisson & $E$, $\nu$ & $205\,940$~MPa, $0.3$\\
 Fluencia (ASTM A572 Gr~50) & $f_y$ & 345~MPa\\
 Presi\'on en el radier / techo & $p$ & 0.3235 / 0.2784~MPa\\
-Admisible de la plancha & $\sigma_{adm}$ & 235~MPa ($2400$~kgf/cm$^2$)\\
+Admisible de la plancha (informe) & $\sigma_{adm}$ & 235~MPa ($2400$~kgf/cm$^2$)\\
+L\'imite de dise\~no adoptado & $\sigma_{\lim}$ & 100~MPa\\
 Admisible del perno (arranque del hormig\'on) & $T_{adm}$ & 69.3~kN\\
 \bottomrule
 \end{tabular}
