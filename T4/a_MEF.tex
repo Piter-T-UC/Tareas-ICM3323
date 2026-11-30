@@ -59,10 +59,10 @@ equilibran ($\mathbf F + \mathbf R \approx 3\cdot10^{-10}$~kN).
 %----------------------------------------------------------------------
 \begin{desarrollo}{3. Verificaci\'on del c\'odigo}
 Cada elemento pas\'o las revisiones b\'asicas ($N_i(\boldsymbol\xi_j) = \delta_{ij}$, partici\'on de
-la unidad, \emph{patch test}, rotaci\'on r\'igida y modos de energ\'ia nula) y dos casos con soluci\'on
-conocida (figura~\ref{fig:t4-verif}). En flexi\'on pura el H8 se traba (\emph{shear locking}): con
+la unidad, \emph{patch test}, rotaci\'on r\'igida y modos de energ\'ia nula) y una barra en flexi\'on
+pura con soluci\'on exacta (figura~\ref{fig:t4-verif}). En flexi\'on pura el H8 se traba (\emph{shear locking}): con
 un elemento en el espesor sus aristas quedan rectas, aparece un corte que no existe y da solo 0.70 de
-la flecha exacta (0.74 de Kirchhoff en el pa\~no). H20 y H27 son cuadr\'aticos, se curvan y dan el
+la flecha exacta. H20 y H27 son cuadr\'aticos, se curvan y dan el
 resultado exacto. Basta un H27 en el espesor, porque en una plancha delgada el desplazamiento var\'ia
 linealmente en el espesor y el H27 lo contiene. Se usa H27 con $h = 50$~mm y una capa: al pasar a
 $h = 25$~mm la tensi\'on del pa\~no cambia solo 2.7\,\%.
@@ -70,17 +70,9 @@ $h = 25$~mm la tensi\'on del pa\~no cambia solo 2.7\,\%.
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}[b]{0.49\linewidth}\centering
-\figuraT{T4/figuras/barra_flexion.png}{1.0}{Barra en flexi\'on pura: H8, H20 y H27 vs soluci\'on exacta}
-\caption{Barra en flexi\'on pura.}
-\end{subfigure}\hfill
-\begin{subfigure}[b]{0.49\linewidth}\centering
-\figuraT{T4/figuras/comparacion_pano.png}{1.0}{Pa\~no entre pernos vs Kirchhoff al refinar la malla}
-\caption{Pa\~no entre pernos vs Kirchhoff.}
-\end{subfigure}
-\caption{Verificaci\'on: (a) barra en flexi\'on pura con H8, H20 y H27 contra la soluci\'on exacta;
-(b) pa\~no entre pernos ($t = 18$~mm, paso 300~mm), flecha y tensi\'on divididas por Kirchhoff al
-refinar la malla.}
+\figuraT{T4/figuras/barra_flexion.png}{0.7}{Barra en flexi\'on pura: H8, H20 y H27 vs soluci\'on exacta}
+\caption{Verificaci\'on: barra en flexi\'on pura con H8, H20 y H27 contra la soluci\'on exacta
+(deformada arriba, error abajo).}
 \label{fig:t4-verif}
 \end{figure}
 
