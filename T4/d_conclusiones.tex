@@ -3,48 +3,28 @@
 %======================================================================
 \section*{Conclusiones}
 
-\begin{itemize}[itemsep=4pt]
-  \item {El c\'odigo 3D propio est\'a verificado.} Pas\'o las pruebas de cada elemento, reproduce
-  la flexi\'on exacta de una barra con H20 y H27, y en el t\'unel completo coincide con la placa de
-  Kirchhoff dentro de 4\,\% en tensiones, y la fuerza en los pernos coincide con el \'area tributaria
-  dentro de 2.5\,\%. Para planchas delgadas
-  conviene el {H27 con un elemento en el espesor}: el H8 se traba (da el 70\,\% de la flecha) y
-  una segunda capa de H27 casi no cambia el resultado.
-  \item {La tensi\'on de dise\~no tiene que medirse con cuidado.} Junto a los pernos y en las
-  esquinas del caj\'on la tensi\'on es singular y crece al refinar. Midiendo a m\'as de 100~mm de esos
-  puntos la tensi\'on converge (2.7\,\% entre $h = 50$ y 25~mm).
-  \item {El modelo del perno pesa m\'as que el programa.} Con el mismo programa, pasar de una
-  r\'otula a un parche empotrado de 50~mm cambia la tensi\'on de la plancha un 30--40\,\%. Pasar del
-  c\'odigo propio a PyNite la cambia menos de 10\,\%. El perno M20 refinado es el \'unico con la geometr\'ia real
-  (redondo, 20~mm); queda dentro de 5\,\% de la teor\'ia de apoyos puntuales, lo que muestra que un
-  perno de ese tama\~no casi no restringe el giro. El parche de 50~mm, con o
-  sin v\'ertices, subestima la tensi\'on y no es seguro para elegir los pernos.
-  \item {El dise\~no original est\'a sobredimensionado}: con el perno M20, la plancha de 20~mm
-  (18 de c\'alculo) trabaja al 31\,\% del l\'imite de 100~MPa y el perno al 36\,\% del admisible.
-  \item {Dise\~no propuesto:} plancha de {12~mm de c\'alculo} (14~mm nominal) con la
-  distribuci\'on original de pernos ($s = 300$, $z = 250$~mm, 288 por tramo). Pesa 1957~kg por tramo,
-  un 33\,\% menos de acero, y queda al 66\,\% del l\'imite. Una de 10~mm cumple justo (93~MPa) y deja
-  de cumplir si se mide desde 50~mm del perno, por eso no se elige. Si los pernos son caros, la alternativa es
-  15~mm con $s = 400$, $z = 250$~mm: 228 pernos ($-21$\,\%), 2448~kg ($-17$\,\%) y 72\,\% del l\'imite.
-  \item {Lo que controla el dise\~no es la flexi\'on de la plancha}, que crece con el cuadrado
-  del vano m\'as largo e inversamente con $t^2$. La tracci\'on en el perno la fija el \'area
-  tributaria y casi no depende del espesor ni del programa.
-  \item {Los tres programas llevan a la misma conclusi\'on.} PyNite coincide dentro de
-  $\pm10$\,\% en todo el t\'unel, y Nastran, en el trozo que pudo resolver, da la misma tensi\'on lejos
-  de los pernos ($\sim$34~MPa) y el mismo halo junto a ellos. Nastran informa m\'as sobre el perno, pero
-  no pudo con el t\'unel completo. El c\'odigo propio, tomando las precauciones anteriores, resuelve todo
-  el dominio y permiti\'o hacer la optimizaci\'on.
-  \item {Limitaciones}: an\'alisis el\'astico lineal, sin contacto entre la plancha y el hormig\'on
-  (con perno de nodo la plancha se mete 0.47~mm en \'el), pernos r\'igidos en el c\'odigo propio, un solo
-  tramo con extremos libres y sin la soldadura entre planchas ni la corrosi\'on m\'as all\'a de los 2~mm
-  descontados. La zona a menos de 100~mm del perno (la soldadura) no queda verificada y deber\'ia
-  revisarse aparte por fluencia local y fatiga. Tampoco se revisaron el pandeo ni las cargas de
-  construcci\'on (presi\'on del hormig\'on fresco o de la inyecci\'on), que en blindajes delgados
-  pueden dimensionar. El pandeo local de un pa\~no de $290\times250$~mm con $t = 12$~mm no controla:
-  su tensi\'on cr\'itica es $k\pi^2E/[12(1-\nu^2)]\,(t/b)^2 \approx 1700$~MPa con $k = 4$, muy sobre la
-  compresi\'on de membrana de la plancha.
+\begin{itemize}[itemsep=3pt]
+  \item El c\'odigo 3D propio est\'a verificado: reproduce la flexi\'on exacta con H20 y H27,
+  coincide con Kirchhoff dentro de 4\,\% en tensiones y con el \'area tributaria dentro de 2.5\,\% en
+  los pernos. Para planchas delgadas conviene el H27 con un elemento en el espesor; el H8 se traba.
+  \item La tensi\'on de dise\~no se mide lejos de las singularidades (pernos y esquinas), donde
+  converge con la malla y no depende del radio de exclusi\'on desde 75~mm.
+  \item El modelo del perno pesa m\'as que el programa: de r\'otula a parche empotrado la tensi\'on
+  cambia 30--40\,\%, y de c\'odigo propio a PyNite menos de 10\,\%. El M20 refinado, el \'unico con la
+  geometr\'ia real, queda cerca de la r\'otula; el parche de 50~mm subestima la tensi\'on.
+  \item El dise\~no original est\'a sobredimensionado (31\,\% del l\'imite). Se propone una plancha de
+  12~mm de c\'alculo (14 nominal) con la distribuci\'on original: 1957~kg por tramo, 33\,\% menos acero,
+  al 66\,\% del l\'imite. La de 10~mm cumple justo y no se elige; con menos pernos, la alternativa es
+  15~mm con 228 pernos ($-21$\,\%).
+  \item Controla la flexi\'on de la plancha, que crece con el cuadrado del vano m\'as largo y con
+  $1/t^2$; la tracci\'on en el perno la fija el \'area tributaria.
+  \item PyNite y Nastran llevan a la misma conclusi\'on. Nastran informa m\'as sobre el perno, pero no
+  pudo con el t\'unel completo; el c\'odigo propio resuelve todo el dominio y permiti\'o optimizar.
+  \item Limitaciones: an\'alisis lineal sin contacto con el hormig\'on, pernos r\'igidos y un solo
+  tramo. Quedan sin verificar la soldadura del perno (fluencia local y fatiga) y las cargas de
+  construcci\'on (hormig\'on fresco, inyecci\'on). El pandeo local de un pa\~no no controla: su
+  tensi\'on cr\'itica es $k\pi^2E\,(t/b)^2/[12(1-\nu^2)] \approx 1700$~MPa ($k = 4$).
 \end{itemize}
-
 
 \begin{desarrollo}{Uso de inteligencia artificial}
 Declaro que en esta tarea utilic\'e {Claude} como apoyo. Lo que hizo la IA fue:
