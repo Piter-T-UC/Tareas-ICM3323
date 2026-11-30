@@ -12,8 +12,9 @@ Se busca el blindaje con {menos acero} y {menos pernos} que cumpla
 \]
 El l\'imite de 100~MPa es m\'as estricto que el admisible del informe (235~MPa): deja un factor
 3.45 contra la fluencia ($f_y = 345$~MPa). Todos los casos usan el {perno M20 refinado}
-(apartado a, punto 7b), que es redondo y del tama\~no real del perno y coincide con la teor\'ia
-dentro de 5\,\%. Tambi\'en se usan la carga hidrost\'atica, los extremos libres y la malla del
+(apartado a, punto 7b), porque es el \'unico con la geometr\'ia del perno real: redondo y de 20~mm.
+Que adem\'as quede cerca de la teor\'ia de apoyos puntuales (apartado c) no lo hace m\'as realista;
+solo muestra que un apoyo de ese tama\~no casi no restringe el giro de la plancha. Tambi\'en se usan la carga hidrost\'atica, los extremos libres y la malla del
 apartado a). El estudio tiene tres pasos:
 \begin{enumerate}[label=\arabic*), itemsep=2pt]
   \item {3 placas} ($t = 12$, 15 y 18~mm) con la distribuci\'on de pernos original: se elige
@@ -24,7 +25,10 @@ apartado a). El estudio tiene tres pasos:
   compara con el original.
 \end{enumerate}
 Las distribuciones combinan el paso en el contorno $s \in \{300, 400, 500, 600\}$~mm con el paso a lo
-largo del t\'unel $z \in \{250, 500\}$~mm. En $z$ solo caben esos dos valores, porque cada plancha
+largo del t\'unel $z \in \{250, 500\}$~mm. El paso es una separaci\'on \emph{m\'axima}: en cada pared los
+pernos quedan a 125~mm de las esquinas y se reparten parejo en el resto, as\'i que la separaci\'on
+real es algo menor. En las paredes laterales ($4600 - 250 = 4350$~mm) el paso 300 da 290~mm, el 400
+da 395~mm, el 500 da 483~mm y el 600 da 544~mm. En $z$ solo caben esos dos valores, porque cada plancha
 mide 750~mm y los pernos quedan a 125~mm de sus bordes: tres filas (125, 375 y 625~mm) o dos (125 y
 625~mm).
 \end{desarrollo}
@@ -35,13 +39,14 @@ mide 750~mm y los pernos quedan a 125~mm de sus bordes: tres filas (125, 375 y 6
 \begin{table}[H]
 \centering
 \renewcommand{\arraystretch}{1.2}
-\caption{Tres espesores de c\'alculo con la distribuci\'on original ($s = 300$, $z = 250$~mm,
+\caption{Espesores de c\'alculo con la distribuci\'on original ($s = 300$, $z = 250$~mm,
 288 pernos). Perno M20.}
 \label{tab:t4-placas}
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
 $t$ [mm] & Nominal [mm] & Peso [kg] & $w_{\max}$ [mm] & $\sigma_{VM,\text{pa\~no}}$ [MPa] & $T_{\max}$ [kN] & Cumple\\
 \midrule
+10 & 12 & 1630 & 0.989 & 93.2 & 24.8 & justo\\
 {12} & 14 & {1957} & 0.591 & 66.4 & 24.9 & s\'i\\
 15 & 17 & 2448 & 0.317 & 43.8 & 25.1 & s\'i\\
 18 (original) & 20 & 2940 & 0.191 & 31.1 & 25.2 & s\'i\\
@@ -49,8 +54,12 @@ $t$ [mm] & Nominal [mm] & Peso [kg] & $w_{\max}$ [mm] & $\sigma_{VM,\text{pa\~no
 \end{tabular}
 \end{table}
 
-Con 288 pernos las tres placas quedan bajo 100~MPa; la de 12~mm trabaja al 66\,\%. Se elige la
-{placa de 12~mm}, que pesa 33\,\% menos que la original. La fuerza en el perno casi no cambia
+Con 288 pernos las tres placas quedan bajo 100~MPa; la de 12~mm trabaja al 66\,\%. Para ver si el
+\'optimo est\'a m\'as abajo se corri\'o tambi\'en una placa de 10~mm: da 93.2~MPa, as\'i que cumple, pero
+justo. Su margen depende del radio de exclusi\'on: midiendo desde 50~mm del perno da 123.7~MPa y no
+cumple, mientras que la de 12~mm da 97.4~MPa y sigue cumpliendo (apartado a, punto 4). Por eso se elige
+la {placa de 12~mm}, que pesa 33\,\% menos que la original y cumple con cualquier radio de
+exclusi\'on; la de 10~mm ahorrar\'ia 327~kg m\'as, pero sin margen. La fuerza en el perno casi no cambia
 con el espesor (25~kN): la fija el \'area tributaria.
 
 %----------------------------------------------------------------------
@@ -179,7 +188,8 @@ $t$ [mm] & $s$ / $z$ [mm] & Pernos & Peso [kg] & $w_{\max}$ [mm] & $\sigma_{VM,\
 La placa de 15~mm con $s = 400$, $z = 250$~mm cumple con {60 pernos menos} ($-21$\,\%) que el
 dise\~no final, a cambio de {491~kg m\'as} de acero (sigue siendo 492~kg menos que el
 original). Con 192 pernos ni la de 15~mm alcanza. Cu\'al de las dos conviene depende del costo de un
-perno soldado frente al de 8~kg de acero. Queda para un analisis futuro teniendo en cuenta los precios de acero vs pernos y complejidad.
+perno soldado frente al de 8~kg de acero. Para decidir se recomienda cotizar las dos opciones
+(acero, pernos, soldadura y montaje) y elegir la de menor costo total.
 \end{desarrollo}
 
 \begin{desarrollo}{4. Discusi\'on de la optimizaci\'on}
@@ -196,8 +206,8 @@ perno soldado frente al de 8~kg de acero. Queda para un analisis futuro teniendo
   l\'imite y el perno m\'as cargado al 36\,\% del admisible (24.9~kN). Incluso con 112 pernos el perno
   llega solo al 96\,\%; antes de que falle un perno, la plancha ya pas\'o los 100~MPa.
   \item {El modelo de perno cambia la respuesta.} Con el parche de 50~mm el \'optimo habr\'ia sido
-  12~mm con $s = 400$ (228 pernos, 77.3~MPa), pero con el perno M20, que es el real y coincide con la
-  teor\'ia, ese dise\~no da 110.3~MPa. Elegir el modelo de perno es la decisi\'on m\'as importante de
+  12~mm con $s = 400$ (228 pernos, 77.3~MPa), pero con el perno M20, que tiene la geometr\'ia del perno
+  real, ese dise\~no da 110.3~MPa. Elegir el modelo de perno es la decisi\'on m\'as importante de
   todo el estudio.
   \item {Acero o pernos.} El dise\~no final ahorra 983~kg de acero por tramo y mantiene los 288
   pernos. La alternativa de 15~mm ahorra 60 pernos (21\,\%) pero solo 492~kg de acero. Cu\'al conviene

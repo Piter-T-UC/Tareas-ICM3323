@@ -6,7 +6,7 @@
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{1. C\'odigo y elementos}
-El c\'odigo (repositorio \texttt{T4-ICM3323}) extiende a 3D el solver de las tareas anteriores y
+El c\'odigo extiende a 3D el solver de las tareas anteriores y
 est\'a ordenado en las mismas etapas: malla, interpolaci\'on, matrices, resoluci\'on y gr\'aficos.
 \begin{itemize}[itemsep=3pt]
   \item {Elementos:} hexaedros isoparam\'etricos H8, H20 (serend\'ipito) y H27 (lagrangiano),
@@ -30,10 +30,12 @@ est\'a ordenado en las mismas etapas: malla, interpolaci\'on, matrices, resoluci
 
 \begin{figure}[H]
 \centering
-\figuraT{T4/figuras/malla_tunel_libre.png}{0.55}{Malla H27 del cuarto de modelo con pernos y presi\'on}
-\caption{Malla del cuarto de modelo ($x \ge 0$, $z \le L/2$): H27 con $h = 50$~mm y un elemento en
-el espesor; 2175 elementos, 27\,063 nodos y 81\,189 GDL ($t = 18$~mm, paso 500~mm). En rojo los
-nodos con apoyo (pernos y planos de simetr\'ia), en azul la presi\'on.}
+\figuraT{T4/figuras/malla_pared.png}{0.95}{Malla de la pared lateral con los nodos de los pernos}
+\caption{Malla del dise\~no final ($t = 12$~mm, perno M20) en la pared lateral vista desde el
+hormig\'on, a escala. H27 con $h = 50$~mm y un elemento en el espesor; el cuarto de t\'unel tiene
+4224 elementos, 51\,975 nodos y 155\,925 GDL. En rojo los nodos fijos de los pernos; la l\'inea
+punteada es el plano de simetr\'ia $z = L/2$. Derecha: zoom en un perno, con la malla refinada a
+10~mm y los 13 nodos fijos dentro del c\'irculo de 20~mm.}
 \label{fig:t4-malla}
 \end{figure}
 
@@ -170,7 +172,7 @@ desplazamiento normal y los extremos del tramo quedan libres.}
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{3. Verificaci\'on del c\'odigo}
-Antes de resolver el t\'unel se verific\'o cada elemento (\texttt{codigo/pruebas/}):
+Antes de resolver el t\'unel se verific\'o cada elemento:
 \begin{itemize}[itemsep=3pt]
   \item Revisiones b\'asicas en H8, H20 y H27 distorsionados: $N_i(\boldsymbol\xi_j) = \delta_{ij}$,
   partici\'on de la unidad, derivadas contra diferencias finitas, \emph{patch test}, rotaci\'on
@@ -215,7 +217,7 @@ espesor.}
   duplica los GDL.
   \item {Elecci\'on final: H27, $h = 50$~mm, una capa.} Al pasar a $h = 25$~mm la tensi\'on del
   pa\~no cambia solo 2.7\,\% (78.6 $\to$ 80.7~MPa, punto 4), y en el t\'unel completo el pa\~no interior
-  coincide con Kirchhoff dentro de 4\,\% (punto 8). Es una malla convergida para lo que se mide, con
+  coincide con Kirchhoff dentro de 4\,\% (apartado c, tabla~\ref{tab:t4-teoria}). Es una malla convergida para lo que se mide, con
   $\sim$80 mil GDL por caso.
 \end{itemize}
 \end{desarrollo}
@@ -223,13 +225,21 @@ espesor.}
 %----------------------------------------------------------------------
 \begin{desarrollo}{4. C\'omo se mide la tensi\'on}
 Un perno es un apoyo puntual: la tensi\'on junto a \'el es singular y crece al refinar la malla (en el
-caso base el m\'aximo global es 192~MPa a 35~mm de un perno, y con perno de nodo, $t = 12$~mm y paso 600~mm, llega a 1046~MPa
+caso base, con perno de cara, el m\'aximo global es 192~MPa a 35~mm del centro de un perno, en un
+v\'ertice del parche de 50~mm; y con perno de nodo, $t = 12$~mm y paso 600~mm, llega a 1046~MPa
 justo en el perno). Lo mismo
 pasa en el v\'ertice interior de cada esquina del t\'unel (acero a 270$^\circ$, esquina reentrante).
 Por eso la m\'etrica de dise\~no es el {von Mises del pa\~no}, $\sigma_{VM,\text{pa\~no}}$:
 el m\'aximo excluyendo los nodos a menos de 100~mm de los pernos y del eje de las esquinas. Esa
 tensi\'on s\'i converge (78.6 $\to$ 80.7~MPa entre $h = 50$ y $25$~mm, perno de cara, $t = 18$~mm,
 paso 500~mm), mientras que el m\'aximo en la esquina sigue creciendo (103 $\to$ 111~MPa).
+
+El radio de 100~mm es una elecci\'on num\'erica, no f\'isica, as\'i que se revis\'o cu\'anto
+depende de \'el el resultado. En el dise\~no final (perno M20) $\sigma_{VM,\text{pa\~no}}$ vale 97.4,
+66.4, 66.4 y 60.6~MPa excluyendo 50, 75, 100 y 150~mm: desde 75~mm ya no cambia, y a 50~mm todav\'ia
+se mide parte del pico del perno. Lo que queda dentro de ese radio (la plancha junto a la
+soldadura del perno, con 329~MPa a 11~mm del perno en el dise\~no final) no lo cubre esta m\'etrica y
+tendr\'ia que verificarse aparte, como detalle soldado (fluencia local y fatiga).
 \end{desarrollo}
 
 %----------------------------------------------------------------------
@@ -523,7 +533,7 @@ $t = 18$, paso 500 & {M20 (13)} & 129\,mil & 1.220 & 99.1 & 60.0 & 54.9\\
  & cara sin v\'ert.\ (5) & 81\,mil & 0.913 & 83.6 & 58.5 & 25.1\\
  & cara (9) & 81\,mil & 0.822 & 79.1 & 58.3 & 18.5\\
 \addlinespace[3pt]
-Final & nodo (1) & 85\,mil & 1.375 & 110.6 & 34.0 & 16.0\\
+Paso 400 & nodo (1) & 85\,mil & 1.375 & 110.6 & 34.0 & 16.0\\
 $t = 12$, paso 400 & {M20 (13)} & 146\,mil & 1.181 & {110.3} & 33.1 & 12.2\\
  & cara sin v\'ert.\ (5) & 79\,mil & 0.844 & 86.6 & 32.2 & 10.0\\
  & cara (9) & 79\,mil & 0.720 & 77.3 & 31.9 & 9.3\\
