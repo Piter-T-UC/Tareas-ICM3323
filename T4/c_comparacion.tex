@@ -157,9 +157,41 @@ el m\'inimo en los pernos. Pero los dos valores no se pueden comparar directamen
   0.07~mm. Es la misma medida que la flecha del pa\~no respecto de sus pernos que se compar\'o con la
   teor\'ia en el apartado a) (tabla~\ref{tab:t4-teoria}).
 \end{itemize}
-Descontado el perno, Nastran y el c\'odigo propio describen lo mismo. Nastran agrega un dato que el
-c\'odigo propio no tiene: el alargamiento del perno es del mismo orden que la flecha de la plancha, as\'i
-que en la deformaci\'on total del blindaje el perno el\'astico pesa tanto como la plancha.
+Nastran model\'o el \textbf{dise\~no final} ($t = 12$~mm). Con esa geometr\'ia:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Dise\~no final ($t = 12$~mm, $s = 290$, $z = 250$~mm) & Flecha del pa\~no respecto de sus pernos\\
+\midrule
+Teor\'ia (Kirchhoff, apoyos puntuales) & 0.293~mm\\
+C\'odigo propio, perno M20 & 0.263~mm\\
+C\'odigo propio, perno de nodo & 0.287~mm\\
+Nastran, descontado el perno (lectura de colores) & $\sim$0.06--0.07~mm\\
+\bottomrule
+\end{tabular}
+\end{center}
+La deformada tiene la misma forma, pero \textbf{la plancha de Nastran flecta unas 4 veces menos} que
+la del c\'odigo propio y la teor\'ia, que coinciden entre s\'i dentro de 10\,\%. En cambio, la tensi\'on
+lejos de los pernos s\'i coincide (punto 5). Las causas posibles, a revisar en el modelo de Nastran:
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{La lectura de colores.} Las bandas de la escala son de 0.02~mm y la flecha sale de
+  restar dos lecturas, as\'i que puede tener un error de $\pm$0.02~mm. Ese error no alcanza a explicar
+  un factor 4.
+  \item \textbf{La malla de tetraedros en 12~mm de espesor.} Con pocos tetraedros en el espesor, y m\'as
+  si son lineales, la plancha se traba en flexi\'on igual que el H8 del apartado a) (que daba 0.70 de la
+  flecha exacta), y un tetraedro lineal se traba todav\'ia m\'as. El resultado es una plancha
+  demasiado r\'igida y una flecha demasiado chica.
+  \item \textbf{Los bordes del trozo.} Si adem\'as de impedir el giro quedaron restringidos en la
+  direcci\'on normal, el trozo deja de ser un pa\~no interior y flecta menos.
+\end{itemize}
+Para cerrarlo conviene medir en Nastran, con sondas, el desplazamiento normal en el centro de un pa\~no
+y en la uni\'on con un perno, y revisar el orden de los elementos (lineal o parab\'olico) y cu\'antos
+quedan en el espesor. Lo que s\'i muestra Nastran, y el c\'odigo propio no tiene, es que el
+\textbf{alargamiento del perno} ($\sim$0.12~mm) es del mismo orden que la flecha de la plancha
+(0.26--0.29~mm). En la deformaci\'on total del blindaje, el perno el\'astico pesa casi la mitad de lo
+que pesa la plancha.
 \end{desarrollo}
 
 \begin{figure}[H]
