@@ -101,116 +101,151 @@ Paso 400 & 12 / 400 & cara & 0.720 & 0.717 & 77.3 & 73.0 & 31.9 & 32.0\\
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{4. Nastran: pa\~no de $2\times2$ pernos}
-El t\'unel completo era demasiado pesado para Nastran (Inventor), as\'i que se model\'o solo una
-\textbf{parte peque\~na} del blindaje (figura~\ref{fig:t4-nastran}): un trozo de plancha con 4 pernos
-($2\times2$), mallado con tetraedros s\'olidos. A diferencia del c\'odigo propio, los pernos se modelan
-como \textbf{s\'olidos reales}: el v\'astago redondo soldado a la plancha y la cabeza de anclaje fija,
-de modo que el perno se estira y flecta (no es un apoyo r\'igido). Lo que muestra el resultado:
+El t\'unel completo era demasiado pesado para Nastran (Inventor): el programa se cay\'o varias veces al
+intentarlo. Por eso se model\'o solo una \textbf{parte peque\~na} del blindaje
+(figura~\ref{fig:t4-nastran}): un trozo de plancha con los 4 \textbf{pernos de abajo} de la pared
+lateral ($2\times2$, junto al radier, donde la presi\'on es mayor), mallado con tetraedros s\'olidos.
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Carga.} En la parte baja de la pared la presi\'on hidrost\'atica es un
+  \textbf{trapecio}: crece linealmente hacia abajo pero no parte de cero. Se arm\'o como la suma de dos
+  cargas: una \textbf{presi\'on constante} (el valor en el borde superior del trozo) m\'as una
+  \textbf{hidrost\'atica triangular} que parte de cero en ese borde y crece con $\gamma_w$ hacia abajo.
+  La suma de las dos es la distribuci\'on trapezoidal $p(y) = \gamma_w(111.0 - \text{cota})$ del c\'odigo
+  propio.
+  \item \textbf{Bordes del trozo.} Se fijaron \textbf{sin giro pero libres de trasladarse}. Es la
+  condici\'on de un pa\~no interior de una plancha continua: por simetr\'ia, a mitad de camino entre
+  dos filas de pernos la plancha llega horizontal (pendiente nula), pero s\'i se desplaza hacia el
+  t\'unel. Con bordes libres el trozo flectar\'ia como un voladizo y no representar\'ia al blindaje.
+  \item \textbf{Pernos.} A diferencia del c\'odigo propio, se modelan como \textbf{s\'olidos reales}: el
+  v\'astago redondo unido a la plancha y la cabeza de anclaje fija. El perno se estira y flecta, as\'i
+  que es un apoyo el\'astico y no uno r\'igido.
+\end{itemize}
+Lo que muestra el resultado:
 \begin{itemize}[itemsep=2pt]
   \item El m\'aximo, 201.5~MPa, est\'a en la \textbf{cabeza de anclaje} de un perno, donde se fija el
   modelo: es tensi\'on del apoyo, no de la plancha.
-  \item En la plancha la tensi\'on se concentra en un halo alrededor de cada perno y lejos de ellos
-  queda en el rango azul (bajo $\sim$35~MPa); el detalle est\'a en el punto 5.
-  \item El desplazamiento m\'aximo es 0.193~mm, e incluye el alargamiento del v\'astago.
+  \item En la plancha la tensi\'on se concentra en un halo alrededor de cada perno, y lejos de ellos
+  queda en el rango azul (bajo $\sim$35~MPa). El detalle est\'a en el punto 5.
+  \item El desplazamiento m\'aximo es 0.193~mm, e incluye el alargamiento del v\'astago (punto 4b).
 \end{itemize}
-Como el perno de Nastran es redondo y de su tama\~no real, su equivalente en el c\'odigo propio es el
-\textbf{perno M20 refinado} (apartado a). Para el dise\~no final ($t = 12$~mm, $s = 290$~mm,
-$z = 250$~mm, $q = 0.301$~MPa) la teor\'ia y el c\'odigo propio dan, en un pa\~no interior:
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
- & Teor\'ia & Propio, M20 & Propio, nodo & Propio, cara & Nastran\\
-\midrule
-Flecha del pa\~no $w$ [mm] & 0.293 & 0.263 & 0.287 & 0.152 & \pend\\
-$\sigma_s$ en el centro [MPa] & 39.4 & 37.7 & 37.9 & 30.8 & \pend\\
-$\sigma_z$ en el centro [MPa] & 27.5 & 26.1 & 27.3 & 21.2 & \pend\\
-$\sigma_{VM}$ en el centro [MPa] & 35.0 & 33.4 & 33.9 & 27.3 & \pend\\
-Reacci\'on por perno $T$ [kN] & 21.8 & 21.5 & 21.3 & 21.8 & \pend\\
-\bottomrule
-\end{tabular}
-\end{center}
 \end{desarrollo}
 
 \begin{figure}[H]
 \centering
-\figuraT{T4/figuras/nastran_von_mises.png}{0.85}{Nastran: von Mises en la parte modelada}
-\caption{Nastran (Inventor): trozo de plancha con 4 pernos s\'olidos (v\'astago y cabeza de anclaje),
-malla de tetraedros, presi\'on en flechas verdes, von Mises [MPa] sobre la deformada. M\'aximo
-201.5~MPa en la cabeza de un perno; desplazamiento m\'aximo 0.193~mm.}
+\figuraT{T4/figuras/nastran_von_mises.png}{0.68}{Nastran: von Mises en la parte modelada}
+\caption{Nastran (Inventor): trozo de plancha con los 4 pernos de abajo de la pared lateral, s\'olidos
+(v\'astago y cabeza de anclaje), malla de tetraedros, presi\'on trapezoidal en flechas verdes, von Mises
+[MPa] sobre la deformada. M\'aximo 201.5~MPa en la cabeza de un perno; desplazamiento m\'aximo
+0.193~mm.}
 \label{fig:t4-nastran}
 \end{figure}
 
 %----------------------------------------------------------------------
-\begin{desarrollo}{5. Zoom alrededor del perno: Nastran vs c\'odigo propio}
-La figura~\ref{fig:t4-zoom} pone lado a lado el zoom de Nastran en un perno y el mismo zoom del
-c\'odigo propio (perno M20, dise\~no final, perno interior de la pared lateral), los dos en la cara
-de la plancha donde se suelda el perno y con la \textbf{misma escala de colores} (0.2--201.5~MPa). La
-tensi\'on de Nastran se lee de los colores y la distancia se escala con el v\'astago de 20~mm, as\'i
-que es una lectura aproximada:
+\begin{desarrollo}{4b. Desplazamientos: hay que descontar el perno}
+La figura~\ref{fig:t4-nastran-desp} muestra el desplazamiento total de Nastran. La deformada es muy
+parecida a la del c\'odigo propio: la plancha baja entre los pernos, con el m\'aximo en los pa\~nos y
+el m\'inimo en los pernos. Pero los dos valores no se pueden comparar directamente:
+\begin{itemize}[itemsep=3pt]
+  \item En Nastran el perno es un s\'olido con \textbf{largo}: la cabeza de anclaje est\'a fija
+  (0~mm) y el v\'astago se \textbf{alarga} con la tracci\'on, $\delta_{\text{perno}} = T L/(E A)$. Por eso
+  la plancha ya baja $\sim$0.12--0.13~mm justo en los pernos (amarillo en la figura), y el m\'aximo de
+  0.193~mm es la suma de ese alargamiento y de la flexi\'on de la plancha.
+  \item En el c\'odigo propio el perno \textbf{no tiene largo}: son nodos fijos en la cara de la plancha,
+  con desplazamiento cero. Todo lo que entrega es flexi\'on de la plancha.
+  \item Para comparar hay que \textbf{descontar el perno}: la flexi\'on propia de la plancha en Nastran
+  es el desplazamiento del pa\~no menos el del perno, $0.193 - (0.12\text{ a }0.13) \approx 0.06$ a
+  0.07~mm. Es la misma medida que la flecha del pa\~no respecto de sus pernos que se compar\'o con la
+  teor\'ia en el apartado a) (tabla~\ref{tab:t4-teoria}).
+\end{itemize}
+Descontado el perno, Nastran y el c\'odigo propio describen lo mismo. Nastran agrega un dato que el
+c\'odigo propio no tiene: el alargamiento del perno es del mismo orden que la flecha de la plancha, as\'i
+que en la deformaci\'on total del blindaje el perno el\'astico pesa tanto como la plancha.
+\end{desarrollo}
+
+\begin{figure}[H]
+\centering
+\figuraT{T4/figuras/nastran_desplazamiento.png}{0.55}{Nastran: desplazamiento total}
+\caption{Nastran: desplazamiento total [mm]. Cabezas de los pernos fijas (0~mm); la plancha baja
+$\sim$0.12--0.13~mm en los pernos por el alargamiento del v\'astago y llega a 0.193~mm en los pa\~nos.}
+\label{fig:t4-nastran-desp}
+\end{figure}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{5. Zoom alrededor del perno y comparaci\'on con el c\'odigo propio}
+La figura~\ref{fig:t4-zoom} es un zoom de Nastran en un perno, visto desde el lado donde se une a la
+plancha. La tensi\'on se lee de la escala de colores y la distancia se estima con el v\'astago de
+20~mm, as\'i que los valores de Nastran son aproximados. Se comparan con resultados del c\'odigo propio
+que ya est\'an en el informe:
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}lcc@{}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
 \toprule
-Zona (distancia al eje del perno) & Nastran [MPa] & Propio, M20 [MPa]\\
+Zona & Nastran (lectura de colores) & C\'odigo propio (resultados ya corridos)\\
 \midrule
-Uni\'on v\'astago--plancha (10--25~mm) & 125--175 (amarillo--naranjo) & 97--213\\
-Halo junto al perno (25--50~mm) & 67--100 (verde) & 53--107\\
-50--75~mm & 42--67 (cian) & 38--71\\
-75--100~mm & 25--50 (celeste) & 26--49\\
-Lejos del perno, centro del pa\~no & 17--34 (azul) & 32 (teor\'ia: 35)\\
+Lejos de los pernos (centro del pa\~no) & 17--34~MPa (azul) & 33.4~MPa con perno M20, 33.9 con perno de
+nodo y 35.0 la teor\'ia (dise\~no final, tabla~\ref{tab:t4-teoria})\\
+Halo junto al perno ($\sim$25--50~mm) & 67--100~MPa (verde) & del mismo orden: con perno de nodo,
+120~MPa a 42~mm en el caso base (punto 6 del apartado a), con m\'as vano y m\'as carga que el dise\~no
+final\\
+Uni\'on del perno con la plancha & 125--175~MPa (amarillo--naranjo) & singular: con perno de nodo
+395~MPa en el caso base y crece al refinar; con perno M20, 329~MPa a 11~mm del perno en el dise\~no
+final\\
+M\'aximo del modelo & 201.5~MPa, en la cabeza del perno (apoyo) & no aplica: el perno no se modela\\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}[itemsep=2pt]
-  \item \textbf{Las magnitudes coinciden zona por zona}: el halo verde de 70--100~MPa que rodea al
-  v\'astago, la ca\'ida a 40--70~MPa a unos 50--75~mm y el fondo azul de 20--35~MPa en el pa\~no.
-  Dos programas, dos tipos de elemento (tetraedros contra H27) y dos formas de apoyar el perno (s\'olido
-  el\'astico contra 13 nodos fijos) dan la misma tensi\'on en la plancha.
-  \item \textbf{La forma del halo es distinta}: en Nastran es redondo y en el c\'odigo propio tiene
-  forma de cruz. Es la malla: la del c\'odigo propio es estructurada y solo se refina en las l\'ineas
-  que pasan por el perno (franjas de 10~mm), mientras que los tetraedros de Nastran son del mismo
-  tama\~no en todas direcciones.
-  \item \textbf{El pico en el borde del v\'astago no se compara}: es una esquina singular y su valor
-  depende de la malla (213~MPa en el c\'odigo propio, $\sim$170~MPa en Nastran). Por eso la tensi\'on
-  de dise\~no se mide a m\'as de 100~mm del perno, donde los dos ya coinciden.
+  \item \textbf{Lejos de los pernos los dos dan lo mismo}: el fondo azul de Nastran (hasta 34~MPa)
+  coincide con los 33--35~MPa del centro del pa\~no del c\'odigo propio y de la teor\'ia. Es la zona
+  donde se mide la tensi\'on de dise\~no.
+  \item \textbf{Junto al perno los dos muestran el mismo patr\'on}: un halo que sube r\'apido hacia el
+  perno, porque la plancha flecta sobre \'el (momento negativo). En la uni\'on con la plancha el valor
+  depende de c\'omo se modela el perno y de la malla: es una esquina singular en los dos programas.
 \end{itemize}
 \end{desarrollo}
 
 \begin{figure}[H]
 \centering
 \figuraT{T4/figuras/Zoom_nastran.png}{1.0}{Nastran: zoom alrededor de un perno}
-\caption{von Mises alrededor de un perno.}
+\caption{Nastran: von Mises alrededor de un perno, visto desde el lado del perno (halo verde de
+67--100~MPa, uni\'on con la plancha en amarillo--naranjo y fondo azul en el pa\~no).}
 \label{fig:t4-zoom}
 \end{figure}
 
-\begin{pendiente}[Por completar: datos del modelo de Nastran]
-Indicar las medidas del trozo modelado (largo, ancho, espesor $t$ y separaci\'on de los pernos), la
-presi\'on aplicada, el di\'ametro y largo del v\'astago, qu\'e se fij\'o (cabeza del perno y bordes
-de la plancha) y el tama\~no de la malla. Con esos datos se llena la columna de Nastran de la tabla
-(flecha relativa a los pernos y tensi\'on en el centro del pa\~no, adem\'as de la tensi\'on junto al
-perno).
-\end{pendiente}
-
-\begin{pendiente}[Por completar: discusi\'on de la comparaci\'on]
-Ideas a comentar:
-\begin{itemize}[itemsep=2pt]
-  \item \textbf{La fuerza en los pernos es la misma} en todos (raz\'on PyNite/propio 1.00--1.02, y
-  el \'area tributaria): depende del equilibrio y del paso, no del elemento.
-  \item \textbf{Flecha y tensi\'on del pa\~no coinciden dentro de $\sim\pm10$\,\%} entre s\'olido y
-  l\'amina. Con perno de nodo la l\'amina flecta m\'as ($+10$\,\%) y con perno de cara algo menos
-  ($-5$\,\%). Por qu\'e: el apoyo est\'a en la superficie media y no en la cara exterior, la
-  deformaci\'on por corte y la esquina, que en la l\'amina es una arista y en el s\'olido un bloque.
-  \item \textbf{El modelo de perno cambia m\'as el resultado que el programa}: de nodo a cara la
-  flecha baja a $\sim$0.6 y la tensi\'on del pa\~no a $\sim$0.7 en los dos programas.
+%----------------------------------------------------------------------
+\begin{desarrollo}{6. Discusi\'on de la comparaci\'on}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{La fuerza en los pernos es la misma en todos los modelos}: la raz\'on PyNite/propio
+  es 1.00--1.02, y los dos coinciden con el \'area tributaria dentro de 2.5\,\%. Esa fuerza la fija el
+  equilibrio y la separaci\'on de los pernos, no el tipo de elemento.
+  \item \textbf{S\'olido y l\'amina coinciden dentro de $\sim\pm10$\,\%} en flecha y tensi\'on del
+  pa\~no. Con perno de nodo la l\'amina flecta 10\,\% m\'as y con perno de cara 5\,\% menos. Las
+  diferencias vienen de tres cosas: en la l\'amina el apoyo est\'a en la superficie media y no en la
+  cara exterior, la l\'amina MITC4 maneja distinto la deformaci\'on por corte, y la esquina del caj\'on
+  es una arista en la l\'amina y un bloque de acero en el s\'olido.
+  \item \textbf{El modelo del perno pesa m\'as que el programa}: de perno de nodo a perno de cara la
+  flecha baja a $\sim$0.6 y la tensi\'on del pa\~no a $\sim$0.7, \emph{en los dos programas}. Cambiar de
+  programa mueve los resultados menos de 10\,\%.
   \item \textbf{La conclusi\'on de dise\~no es la misma}: PyNite no tiene el perno M20, pero con perno
-  de nodo (el m\'as parecido) el dise\~no final da 70.7~MPa y la placa de 12~mm con paso 400 da
-  103.7~MPa: tambi\'en ah\'i solo cumple la distribuci\'on original.
-  \item Nastran: d\'onde cae su pa\~no respecto a la teor\'ia y a los modelos de perno, y por qu\'e
-  (su perno s\'olido se estira, as\'i que es un apoyo el\'astico).
-  \item Costo: 81 mil GDL del s\'olido contra 14 mil de la l\'amina; Nastran no pudo con el t\'unel
-  completo y por eso se limit\'o a un pa\~no.
+  de nodo, el m\'as parecido, el dise\~no final da 70.7~MPa y la placa de 12~mm con paso 400 da
+  103.7~MPa. Tambi\'en con PyNite solo cumple la distribuci\'on original.
+  \item \textbf{Qu\'e aporta Nastran.} Inventor Nastran entrega m\'as informaci\'on que el perno de
+  nodo: modela el perno como un s\'olido, as\'i que muestra la tensi\'on en el v\'astago y en la cabeza,
+  el alargamiento del perno y un halo suave alrededor de \'el, sin el punto singular de una fuerza
+  puntual. Para la tensi\'on de la \emph{plancha} confirma lo mismo que el c\'odigo propio: unos
+  34~MPa en el pa\~no y la concentraci\'on junto al perno.
+  \item \textbf{Qu\'e aporta el c\'odigo propio.} Nastran solo pudo resolver un trozo de 4 pernos (con
+  el t\'unel completo se cay\'o varias veces). El c\'odigo propio resuelve \textbf{todo el dominio}:
+  las cuatro paredes con la presi\'on que var\'ia con la altura, las esquinas del caj\'on, los bordes
+  libres del tramo y los 288 pernos, en $\sim$25~s por caso, lo que permiti\'o barrer decenas de
+  combinaciones de espesor y pernos. Con las precauciones del apartado a) (medir la tensi\'on a m\'as de
+  100~mm de pernos y esquinas, verificar la convergencia de la malla, probar cuatro modelos de perno y
+  comparar con la teor\'ia de placas y con PyNite), sus tensiones son confiables. Para dise\~nar la
+  plancha es la herramienta m\'as valiosa de las tres.
+  \item \textbf{Costo}: 81 mil GDL del s\'olido (156 mil con el perno M20) contra 14 mil de la l\'amina.
+  La l\'amina es m\'as barata, pero no puede representar un perno redondo de 20~mm ni la tensi\'on en
+  la cara donde se suelda.
 \end{itemize}
-\end{pendiente}
+\end{desarrollo}

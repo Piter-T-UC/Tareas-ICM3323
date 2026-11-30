@@ -182,15 +182,27 @@ original). Con 192 pernos ni la de 15~mm alcanza. Cu\'al de las dos conviene dep
 perno soldado frente al de 8~kg de acero.
 \end{desarrollo}
 
-\begin{pendiente}[Por completar: discusi\'on de la optimizaci\'on]
-Ideas a comentar:
-\begin{itemize}[itemsep=2pt]
-  \item Paso 1: con los pernos del dise\~no original la plancha est\'a sobredimensionada; bajar a
-  12~mm ahorra un tercio del acero y queda al 66\,\% del l\'imite.
-  \item Paso 2: la tensi\'on la controla el vano m\'as largo del pa\~no; pasar de $s = 300$ a 400
-  sube la tensi\'on 66\,\% ($\approx (400/300)^2 = 1.78$).
-  \item Con 12~mm manda la plancha (66\,\%), no el perno (36\,\%).
-  \item Por qu\'e el perno M20 y no el de cara: la teor\'ia y el tama\~no real (apartado a).
-  \item Qu\'e pesa m\'as en el costo: 983~kg de acero o pernos soldados (ver la alternativa de 15~mm).
+\begin{desarrollo}{4. Discusi\'on de la optimizaci\'on}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Paso 1: la plancha original est\'a sobredimensionada.} Con los 288 pernos del dise\~no
+  original, la placa de 18~mm trabaja al 31\,\% del l\'imite. Bajar a 12~mm ahorra un tercio del acero
+  (983~kg por tramo) y la deja al 66\,\%, todav\'ia con margen. La tensi\'on sube como $1/t^2$:
+  $(18/12)^2 = 2.25$, y el MEF da $66.4/31.1 = 2.1$.
+  \item \textbf{Paso 2: la tensi\'on la controla el vano m\'as largo.} Pasar de $s = 300$ a 400~mm con
+  $z = 250$ sube la tensi\'on de 66.4 a 110.3~MPa ($\times1.66$, cerca de $(400/300)^2 = 1.78$). Las
+  distribuciones de 192 pernos, que alargan el vano en $z$ (300/500) o en $s$ (500/250), dan
+  160--171~MPa: lo que importa es el vano m\'as largo del pa\~no, no en qu\'e direcci\'on est\'a.
+  \item \textbf{Manda la plancha, no el perno.} En el dise\~no final la plancha est\'a al 66\,\% del
+  l\'imite y el perno m\'as cargado al 36\,\% del admisible (24.9~kN). Incluso con 112 pernos el perno
+  llega solo al 96\,\%; antes de que falle un perno, la plancha ya pas\'o los 100~MPa.
+  \item \textbf{El modelo de perno cambia la respuesta.} Con el parche de 50~mm el \'optimo habr\'ia sido
+  12~mm con $s = 400$ (228 pernos, 77.3~MPa), pero con el perno M20, que es el real y coincide con la
+  teor\'ia, ese dise\~no da 110.3~MPa. Elegir el modelo de perno es la decisi\'on m\'as importante de
+  todo el estudio.
+  \item \textbf{Acero o pernos.} El dise\~no final ahorra 983~kg de acero por tramo y mantiene los 288
+  pernos. La alternativa de 15~mm ahorra 60 pernos (21\,\%) pero solo 492~kg de acero. Cu\'al conviene
+  depende de cu\'anto cuesta soldar y anclar un perno frente a $\sim$8~kg de plancha. Como el blindaje es
+  una plancha cortada y soldada en taller y los pernos se sueldan uno a uno, es probable que la
+  alternativa de 15~mm sea competitiva; sin precios, se entregan las dos.
 \end{itemize}
-\end{pendiente}
+\end{desarrollo}

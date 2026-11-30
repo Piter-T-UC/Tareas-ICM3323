@@ -200,18 +200,25 @@ espesor.}
 \label{fig:t4-pano}
 \end{figure}
 
-\begin{pendiente}[Por completar: discusi\'on de la verificaci\'on]
-Ideas a comentar:
-\begin{itemize}[itemsep=2pt]
-  \item Por qu\'e el H8 sufre \emph{shear locking} en una plancha delgada con un elemento en el espesor
-  (flecha 0.70 de la exacta en flexi\'on pura; 0.74 de Kirchhoff en el pa\~no con la malla m\'as fina)
-  y por qu\'e el H20/H27 no.
-  \item Por qu\'e basta \textbf{un} H27 en el espesor (la flexi\'on de placa es lineal en el espesor
-  y el H27 la representa exacta).
-  \item Con cu\'antos GDL el H27 llega a $\pm1$\,\% de Kirchhoff, y la elecci\'on final
-  ($h = 50$~mm, H27, 1 capa).
+\begin{desarrollo}{Discusi\'on de la verificaci\'on}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{El H8 se traba (\emph{shear locking}).} Su campo de desplazamientos es trilineal: con un
+  solo elemento en el espesor, sus aristas quedan rectas y no puede curvarse como una viga en flexi\'on.
+  Para acomodar la rotaci\'on aparece una deformaci\'on de corte que en la realidad no existe y que
+  absorbe energ\'ia. El elemento queda demasiado r\'igido: da 0.70 de la flecha exacta en flexi\'on pura
+  y 0.74 de Kirchhoff en el pa\~no, incluso con la malla m\'as fina.
+  \item \textbf{H20 y H27 no se traban.} Son cuadr\'aticos: sus aristas se curvan, as\'i que
+  representan la flexi\'on sin corte par\'asito y dan la flecha exacta de la barra.
+  \item \textbf{Basta un H27 en el espesor.} En una plancha delgada el desplazamiento en el plano var\'ia
+  linealmente en el espesor y la flecha es casi constante, y un H27 contiene ese campo de forma exacta
+  (con un t\'ermino cuadr\'atico de sobra para el efecto de Poisson). Una segunda capa mejora poco y casi
+  duplica los GDL.
+  \item \textbf{Elecci\'on final: H27, $h = 50$~mm, una capa.} Al pasar a $h = 25$~mm la tensi\'on del
+  pa\~no cambia solo 2.7\,\% (78.6 $\to$ 80.7~MPa, punto 4), y en el t\'unel completo el pa\~no interior
+  coincide con Kirchhoff dentro de 4\,\% (punto 8). Es una malla convergida para lo que se mide, con
+  $\sim$80 mil GDL por caso.
 \end{itemize}
-\end{pendiente}
+\end{desarrollo}
 
 %----------------------------------------------------------------------
 \begin{desarrollo}{4. C\'omo se mide la tensi\'on}
@@ -251,18 +258,29 @@ adentro, von Mises en las caras interior y exterior y tracci\'on en cada perno. 
 \label{fig:t4-base-seccion}
 \end{figure}
 
-\begin{pendiente}[Por completar: an\'alisis del caso base]
-Ideas a comentar:
-\begin{itemize}[itemsep=2pt]
-  \item D\'onde est\'a la flecha m\'axima (paredes laterales, las m\'as largas, entre filas de pernos)
-  y por qu\'e el techo flecta menos que el piso (menos presi\'on).
-  \item Forma de la tensi\'on: momento negativo sobre los pernos (cara exterior) y positivo en el
-  centro del pa\~no; $\sigma_{VM,\text{pa\~no}} = 79.1$~MPa vs l\'imite de 100~MPa (79\,\%).
-  \item Reparto de la carga entre pernos: los de las esquinas y bordes llevan menos; comparar el
-  m\'aximo (58.3~kN) con el \'area tributaria $p\,p^2 = 80.9$~kN.
-  \item Equilibrio: suma de reacciones = fuerza de presi\'on total.
+\begin{desarrollo}{An\'alisis del caso base}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Flecha.} La m\'axima, 0.822~mm, est\'a en las \textbf{paredes laterales}, en el pa\~no
+  entre las filas de pernos de $z = 125$ y $625$~mm, que es el vano m\'as largo (500~mm). El piso
+  flecta 0.653~mm y el techo 0.561~mm: los dos tienen el mismo vano, pero el piso est\'a 4.6~m m\'as
+  abajo y recibe m\'as presi\'on (0.324 contra 0.278~MPa).
+  \item \textbf{Tensi\'on.} La plancha trabaja como una placa continua sobre los pernos: tiene momento
+  negativo sobre cada perno (tracci\'on en la cara exterior, la del perno) y positivo en el centro del
+  pa\~no (tracci\'on en la cara interior). El momento negativo es el mayor, por eso el m\'aximo del
+  pa\~no est\'a cerca de los pernos y no en el centro (53.6~MPa en el centro de la pared lateral).
+  Con la m\'etrica del pa\~no, $\sigma_{VM,\text{pa\~no}} = 79.1$~MPa: el 79\,\% del l\'imite de
+  100~MPa.
+  \item \textbf{Pernos.} La tracci\'on va de 24.7 a 58.3~kN (promedio 46.3~kN). El m\'aximo est\'a en
+  la pared lateral, donde la presi\'on y los vanos son mayores (promedio 50.1~kN). Los pernos de la
+  fila junto al borde libre y los de las esquinas toman menos, porque su \'area tributaria es menor.
+  El \'area tributaria con el paso m\'aximo, $p_{\text{radier}}\,s\,z = 80.9$~kN, es una cota superior:
+  ning\'un perno la alcanza, porque entre las filas de dos planchas vecinas hay solo 250~mm y del borde
+  libre a la primera fila 125~mm.
+  \item \textbf{Equilibrio.} La suma de las fuerzas de presi\'on es un empuje neto hacia arriba de
+  159.3~kN (el piso recibe m\'as presi\'on que el techo), y la suma de las reacciones de los pernos lo
+  equilibra con un residuo de $10^{-10}$~kN.
 \end{itemize}
-\end{pendiente}
+\end{desarrollo}
 
 %======================================================================
 \subsection*{El perno en detalle: cuatro formas de modelarlo}
@@ -525,21 +543,36 @@ $t = 12$, paso 400 & \textbf{M20 (13)} & 146\,mil & 1.181 & \textbf{110.3} & 33.
 \end{itemize}
 \end{desarrollo}
 
-\begin{pendiente}[Por completar: discusi\'on del modelo de perno]
-Ideas a comentar:
-\begin{itemize}[itemsep=2pt]
-  \item Cu\'al de los cuatro se parece m\'as al perno real: el M20 tiene la forma y el tama\~no del
-  v\'astago, pero no el cord\'on de soldadura ni la elasticidad del perno (en Nastran el perno es
-  un s\'olido que se estira). La r\'otula y el parche de 50~mm acotan la respuesta.
-  \item Por qu\'e la tensi\'on junto al perno de nodo no es un valor de dise\~no (singularidad de una
-  fuerza puntual) y por qu\'e se excluyen 100~mm (2 elementos) en los dos modelos.
-  \item El nodo central del perno de cara empuja: es c\'omo un H27 reparte un apoyo con momento.
-  \item El corte $V$ (el informe solo verifica $T$): con perno de nodo llega a 50~kN, y a 96~kN con
-  $t = 12$, $p = 600$ (mayor que $T$); con perno de cara es $\sim$0.3\,$T$. ?`Real o del apoyo puntual?
-  \item La penetraci\'on en el hormig\'on con perno de nodo (qu\'e cambiar\'ia un modelo con
-  contacto) y la consecuencia para el dise\~no: el nodo es conservador para la plancha, no para el perno.
+\begin{desarrollo}{Discusi\'on del modelo de perno}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Cu\'al se parece m\'as al perno real.} El M20 refinado tiene la forma y el tama\~no del
+  v\'astago, y por eso es el que se usa para dise\~nar. Le falta el cord\'on de soldadura, que agranda
+  un poco el apoyo, y la elasticidad del perno (en Nastran el perno es un s\'olido que se estira). La
+  r\'otula (nodo) y el parche empotrado de 50~mm (cara) acotan la respuesta real por arriba y por abajo,
+  y el M20 queda muy cerca de la r\'otula.
+  \item \textbf{La tensi\'on junto al perno no es de dise\~no.} Una fuerza aplicada en un punto de un
+  s\'olido da tensi\'on infinita: junto al perno de nodo el von Mises crece cada vez que se refina la
+  malla (395~MPa en el caso base). Junto al perno de cara, y en el borde del M20, pasa algo parecido en
+  el borde del apoyo. Por eso la m\'etrica del pa\~no excluye 100~mm (dos elementos) alrededor de cada
+  perno en todos los modelos: desde ah\'i las curvas ya son suaves y no dependen de la malla.
+  \item \textbf{El nodo central del perno de cara empuja} ($-31$~kN) mientras los v\'ertices tiran. Es
+  la forma en que un H27 reparte un apoyo que transmite fuerza y momento: las fuerzas nodales de un
+  elemento cuadr\'atico no son la presi\'on real, pero su suma (la tracci\'on) y su momento s\'i lo son.
+  \item \textbf{El corte en el plano $V$.} El informe solo verifica la tracci\'on $T$, pero el modelo
+  tambi\'en entrega el corte. Con perno de nodo o M20 llega a 53--55~kN en el caso base, y a 96~kN con
+  perno de nodo, $t = 12$ y paso 600, m\'as que la tracci\'on. Con perno de cara es mucho menor (18.5~kN,
+  $\sim$0.3\,$T$). La causa es en gran parte el apoyo: el perno est\'a en la cara exterior y no en la
+  superficie media, as\'i que cuando la plancha gira sobre un perno que no impide el giro, la cara
+  exterior quiere deslizar $\theta\,t/2$ y el perno r\'igido lo impide con una fuerza en el plano. Un
+  perno real es el\'astico y cede, as\'i que ese corte es una cota superior. En el dise\~no final, con
+  pasos cortos, el corte m\'aximo es solo 9.3~kN.
+  \item \textbf{Penetraci\'on en el hormig\'on.} Con perno de nodo el voladizo de 125~mm junto al borde
+  libre gira alrededor de la r\'otula y se mete 0.47~mm en el hormig\'on, porque el modelo no tiene
+  contacto. En la realidad el hormig\'on lo impedir\'ia y la plancha se apoyar\'ia tambi\'en en \'el,
+  lo que reduce su flexi\'on. Sin contacto, el modelo es \textbf{conservador para la plancha}. Para el
+  perno, la tracci\'on casi no cambia, porque la fija el \'area tributaria.
 \end{itemize}
-\end{pendiente}
+\end{desarrollo}
 
 %======================================================================
 \subsection*{Confirmaci\'on: el MEF del t\'unel contra la teor\'ia}
