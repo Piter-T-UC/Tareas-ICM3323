@@ -148,13 +148,13 @@ el m\'inimo en los pernos. Pero los dos valores no se pueden comparar directamen
 \begin{itemize}[itemsep=3pt]
   \item En Nastran el perno es un s\'olido con \textbf{largo}: la cabeza de anclaje est\'a fija
   (0~mm) y el v\'astago se \textbf{alarga} con la tracci\'on, $\delta_{\text{perno}} = T L/(E A)$. Por eso
-  la plancha ya baja $\sim$0.12--0.13~mm justo en los pernos (amarillo en la figura), y el m\'aximo de
+  la plancha ya baja $\sim$0.1~mm justo en los pernos (amarillo en la figura), y el m\'aximo de
   0.193~mm es la suma de ese alargamiento y de la flexi\'on de la plancha.
   \item En el c\'odigo propio el perno \textbf{no tiene largo}: son nodos fijos en la cara de la plancha,
   con desplazamiento cero. Todo lo que entrega es flexi\'on de la plancha.
   \item Para comparar hay que \textbf{descontar el perno}: la flexi\'on propia de la plancha en Nastran
-  es el desplazamiento del pa\~no menos el del perno, $0.193 - (0.12\text{ a }0.13) \approx 0.06$ a
-  0.07~mm. Es la misma medida que la flecha del pa\~no respecto de sus pernos que se compar\'o con la
+  es el desplazamiento del pa\~no menos el del perno: del orden de \textbf{0.1~mm} como m\'aximo. Es la
+  misma medida que la flecha del pa\~no respecto de sus pernos que se compar\'o con la
   teor\'ia en el apartado a) (tabla~\ref{tab:t4-teoria}).
 \end{itemize}
 Nastran model\'o el \textbf{dise\~no final} ($t = 12$~mm). Con esa geometr\'ia:
@@ -168,17 +168,17 @@ Dise\~no final ($t = 12$~mm, $s = 290$, $z = 250$~mm) & Flecha del pa\~no respec
 Teor\'ia (Kirchhoff, apoyos puntuales) & 0.293~mm\\
 C\'odigo propio, perno M20 & 0.263~mm\\
 C\'odigo propio, perno de nodo & 0.287~mm\\
-Nastran, descontado el perno (lectura de colores) & $\sim$0.06--0.07~mm\\
+Nastran, descontado el perno & $\sim$0.1~mm\\
 \bottomrule
 \end{tabular}
 \end{center}
-La deformada tiene la misma forma, pero \textbf{la plancha de Nastran flecta unas 4 veces menos} que
+La deformada tiene la misma forma, pero \textbf{la plancha de Nastran flecta unas 2.5 a 3 veces menos} que
 la del c\'odigo propio y la teor\'ia, que coinciden entre s\'i dentro de 10\,\%. En cambio, la tensi\'on
 lejos de los pernos s\'i coincide (punto 5). Las causas posibles, a revisar en el modelo de Nastran:
 \begin{itemize}[itemsep=3pt]
   \item \textbf{La lectura de colores.} Las bandas de la escala son de 0.02~mm y la flecha sale de
   restar dos lecturas, as\'i que puede tener un error de $\pm$0.02~mm. Ese error no alcanza a explicar
-  un factor 4.
+  un factor 2.5.
   \item \textbf{La malla de tetraedros en 12~mm de espesor.} Con pocos tetraedros en el espesor, y m\'as
   si son lineales, la plancha se traba en flexi\'on igual que el H8 del apartado a) (que daba 0.70 de la
   flecha exacta), y un tetraedro lineal se traba todav\'ia m\'as. El resultado es una plancha
@@ -189,16 +189,15 @@ lejos de los pernos s\'i coincide (punto 5). Las causas posibles, a revisar en e
 Para cerrarlo conviene medir en Nastran, con sondas, el desplazamiento normal en el centro de un pa\~no
 y en la uni\'on con un perno, y revisar el orden de los elementos (lineal o parab\'olico) y cu\'antos
 quedan en el espesor. Lo que s\'i muestra Nastran, y el c\'odigo propio no tiene, es que el
-\textbf{alargamiento del perno} ($\sim$0.12~mm) es del mismo orden que la flecha de la plancha
-(0.26--0.29~mm). En la deformaci\'on total del blindaje, el perno el\'astico pesa casi la mitad de lo
-que pesa la plancha.
+\textbf{alargamiento del perno} ($\sim$0.1~mm) es del mismo orden que la flecha de la plancha: en la
+deformaci\'on total del blindaje, el perno el\'astico no es despreciable.
 \end{desarrollo}
 
 \begin{figure}[H]
 \centering
 \figuraT{T4/figuras/nastran_desplazamiento.png}{0.55}{Nastran: desplazamiento total}
 \caption{Nastran: desplazamiento total [mm]. Cabezas de los pernos fijas (0~mm); la plancha baja
-$\sim$0.12--0.13~mm en los pernos por el alargamiento del v\'astago y llega a 0.193~mm en los pa\~nos.}
+$\sim$0.1~mm en los pernos por el alargamiento del v\'astago y llega a 0.193~mm en los pa\~nos.}
 \label{fig:t4-nastran-desp}
 \end{figure}
 
