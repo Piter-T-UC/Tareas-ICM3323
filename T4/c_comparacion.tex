@@ -107,12 +107,11 @@ El t\'unel completo era demasiado pesado para Nastran (Inventor), as\'i que se m
 como \textbf{s\'olidos reales}: el v\'astago redondo soldado a la plancha y la cabeza de anclaje fija,
 de modo que el perno se estira y flecta (no es un apoyo r\'igido). Lo que muestra el resultado:
 \begin{itemize}[itemsep=2pt]
-  \item El m\'aximo, 328.8~MPa, est\'a en el \textbf{v\'astago} del perno, justo en su uni\'on con la
-  plancha: es una esquina reentrante (singular) y es tensi\'on del perno, no de la plancha.
-  \item En la plancha, junto a los pernos, el von Mises es 102.4 y 83.8~MPa (sondas de la figura); lejos
-  de los pernos la plancha queda bajo $\sim$40~MPa.
-  \item La plancha se desplaza 0.12~mm en los pernos (el v\'astago se alarga) y 0.23~mm como m\'aximo,
-  as\'i que la flecha relativa a los pernos es del orden de 0.11~mm.
+  \item El m\'aximo, 201.5~MPa, est\'a en la \textbf{cabeza de anclaje} de un perno, donde se fija el
+  modelo: es tensi\'on del apoyo, no de la plancha.
+  \item En la plancha la tensi\'on se concentra en un halo alrededor de cada perno y lejos de ellos
+  queda en el rango azul (bajo $\sim$35~MPa); el detalle est\'a en el punto 5.
+  \item El desplazamiento m\'aximo es 0.193~mm, e incluye el alargamiento del v\'astago.
 \end{itemize}
 Como el perno de Nastran es redondo y de su tama\~no real, su equivalente en el c\'odigo propio es el
 \textbf{perno M20 refinado} (apartado a). Para el dise\~no final ($t = 12$~mm, $s = 290$~mm,
@@ -138,9 +137,61 @@ Reacci\'on por perno $T$ [kN] & 21.8 & 21.5 & 21.3 & 21.8 & \pend\\
 \centering
 \figuraT{T4/figuras/nastran_von_mises.png}{0.85}{Nastran: von Mises en la parte modelada}
 \caption{Nastran (Inventor): trozo de plancha con 4 pernos s\'olidos (v\'astago y cabeza de anclaje),
-malla de tetraedros, von Mises [MPa] sobre la deformada. M\'aximo 328.8~MPa en el v\'astago de un
-perno; sondas en la plancha junto a los pernos: 102.4 y 83.8~MPa.}
+malla de tetraedros, presi\'on en flechas verdes, von Mises [MPa] sobre la deformada. M\'aximo
+201.5~MPa en la cabeza de un perno; desplazamiento m\'aximo 0.193~mm.}
 \label{fig:t4-nastran}
+\end{figure}
+
+%----------------------------------------------------------------------
+\begin{desarrollo}{5. Zoom alrededor del perno: Nastran vs c\'odigo propio}
+La figura~\ref{fig:t4-zoom} pone lado a lado el zoom de Nastran en un perno y el mismo zoom del
+c\'odigo propio (perno M20, dise\~no final, perno interior de la pared lateral), los dos en la cara
+de la plancha donde se suelda el perno y con la \textbf{misma escala de colores} (0.2--201.5~MPa). La
+tensi\'on de Nastran se lee de los colores y la distancia se escala con el v\'astago de 20~mm, as\'i
+que es una lectura aproximada:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Zona (distancia al eje del perno) & Nastran [MPa] & Propio, M20 [MPa]\\
+\midrule
+Uni\'on v\'astago--plancha (10--25~mm) & 125--175 (amarillo--naranjo) & 97--213\\
+Halo junto al perno (25--50~mm) & 67--100 (verde) & 53--107\\
+50--75~mm & 42--67 (cian) & 38--71\\
+75--100~mm & 25--50 (celeste) & 26--49\\
+Lejos del perno, centro del pa\~no & 17--34 (azul) & 32 (teor\'ia: 35)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Las magnitudes coinciden zona por zona}: el halo verde de 70--100~MPa que rodea al
+  v\'astago, la ca\'ida a 40--70~MPa a unos 50--75~mm y el fondo azul de 20--35~MPa en el pa\~no.
+  Dos programas, dos tipos de elemento (tetraedros contra H27) y dos formas de apoyar el perno (s\'olido
+  el\'astico contra 13 nodos fijos) dan la misma tensi\'on en la plancha.
+  \item \textbf{La forma del halo es distinta}: en Nastran es redondo y en el c\'odigo propio tiene
+  forma de cruz. Es la malla: la del c\'odigo propio es estructurada y solo se refina en las l\'ineas
+  que pasan por el perno (franjas de 10~mm), mientras que los tetraedros de Nastran son del mismo
+  tama\~no en todas direcciones.
+  \item \textbf{El pico en el borde del v\'astago no se compara}: es una esquina singular y su valor
+  depende de la malla (213~MPa en el c\'odigo propio, $\sim$170~MPa en Nastran). Por eso la tensi\'on
+  de dise\~no se mide a m\'as de 100~mm del perno, donde los dos ya coinciden.
+\end{itemize}
+\end{desarrollo}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.485\linewidth}\centering
+\figuraT{T4/figuras/Zoom_nastran.png}{1.0}{Nastran: zoom alrededor de un perno}
+\caption{Nastran: zoom en un perno (cara del perno).}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.485\linewidth}\centering
+\figuraT{T4/figuras/zoom_perno_propio.png}{1.0}{C\'odigo propio: zoom alrededor de un perno}
+\caption{C\'odigo propio, perno M20 (dise\~no final).}
+\end{subfigure}
+\caption{von Mises alrededor de un perno con la misma escala de colores (0.2--201.5~MPa). En (b), el
+c\'irculo negro es el v\'astago de 20~mm (los 13 nodos fijos).}
+\label{fig:t4-zoom}
 \end{figure}
 
 \begin{pendiente}[Por completar: datos del modelo de Nastran]
